@@ -32,5 +32,14 @@ To account for all these issues, we need to make each item instance more complex
 ### ItemInstance
 ItemInstance highlights the existence of an item at a particular location - either in an agent's inventory or dropped in a zone. When the ItemInstance is moved from one location to another, the field of the owning user or zone name is changed to null, allowing that row entry to be invalidated. Therefore, it would never get queried when we are searching for all the items in a zone or inventory.
 
+### WeaponInstance
+WeaponInstance is a subclass of ItemInstance. It is used to represent equip-able weapons while also including other statistics such as weapon condition, if it's poisoned, or if it has an arrow equipped with it, which the WeaponInstance will have a foreign key to reference. Another option is to make a subclass of WeaponInstance, BowInstance, which would separately handle the arrow.
+
+### ArrowInstance
+ArrowInstance is a subclass of ItemInstance. Like weapons, arrows also have a condition and can be poisoned.
+
+### FluidContainerInstance
+FluidContainerInstance is a subclass of ItemInstance that represents a fluid container that can hold fluid inside of it. Extra fields this has includes a reference to a Fluids table that determines the type of fluid inside (if there is any), and what kind of poison the fluid container might have inside of it. Note there is a distinct difference fluid container and container, as container pertains to a type of accessory that can hold more items.
+
 ## Project Dependencies
 We need to create a general model that will encapsulate both Players and Monsters. We also need to finish defining the Zone model.
