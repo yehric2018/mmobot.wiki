@@ -25,3 +25,5 @@ Fluids include things like potions, waters, and toxins. They require an external
 
 ### Poisoning items
 Weapons and fluid containers can be poisoned by using a poison item on them. Once used, we keep track of what kind of toxin was placed into the item, and people who consume the container or are hit by the weapon should be inflicted with the poison status.
+
+## Design
