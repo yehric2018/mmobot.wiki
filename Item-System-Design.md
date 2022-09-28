@@ -27,3 +27,10 @@ Fluids include things like potions, waters, and toxins. They require an external
 Weapons and fluid containers can be poisoned by using a poison item on them. Once used, we keep track of what kind of toxin was placed into the item, and people who consume the container or are hit by the weapon should be inflicted with the poison status.
 
 ## Design
+To account for all these issues, we need to make each item instance more complex. As such, we will introduce the ItemInstance model, which can be subclassed to allow for various other instances. This gives our original many-to-many relationship much more capabilities, as before it was limited to representing all item instances the same.
+
+### ItemInstance
+ItemInstance highlights the existence of an item at a particular location - either in an agent's inventory or dropped in a zone. When the ItemInstance is moved from one location to another, the field of the owning user or zone name is changed to null, allowing that row entry to be invalidated. Therefore, it would never get queried when we are searching for all the items in a zone or inventory.
+
+## Project Dependencies
+We need to create a general model that will encapsulate both Players and Monsters. We also need to finish defining the Zone model.
