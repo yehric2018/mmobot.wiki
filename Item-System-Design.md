@@ -1,5 +1,3 @@
-# Item System Design
-
 ## Background
 The item system allows players to carry items that can have special effects. There are several nuances with the item system that will be needed to make this game feel more realistic. We should take all of these nuances into consideration to figure out the best design for the system going forward.
 
