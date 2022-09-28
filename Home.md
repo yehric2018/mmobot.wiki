@@ -5,4 +5,4 @@
 2. World Map
 3. Commands Reference
 4. Encyclopedia
-5. Development/Design
+5. [Development and Design](https://github.com/yehric2018/mmobot/wiki/Development-Design)
