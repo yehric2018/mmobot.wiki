@@ -9,8 +9,8 @@ The !attack command is not yet implemented, but it is meant to be general purpos
 * Attack a tree preferably with an axe to extract wood, fruit, and other natural resources.
 * Some entities can't be attacked, such as plants, interactions, (doors?), (item instances?), etc.
 
-### !examine command
-The !examine command is not yet implemented yet.
+### !info command
+The !info command is not yet implemented yet. Eventually it will be used to get more in-depth physical descriptions of people, monsters, events, etc. But we should also be able to use it on item instances - which we weren't initially planning to include as an entity. This creates an issue because when we run !info, we should have a quick way to tell if the query argument is of type item or type entity.
 
 ### !guard command
 
