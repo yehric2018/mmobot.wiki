@@ -24,11 +24,23 @@ Fluids include things like potions, waters, and toxins. They require an external
 ### Poisoning items
 Weapons and fluid containers can be poisoned by using a poison item on them. Once used, we keep track of what kind of toxin was placed into the item, and people who consume the container or are hit by the weapon should be inflicted with the poison status.
 
+### Referencing Items in commands
+When running a !give command, !use command, !get command, or a !drop command, how do we know which item is being referred to? This can get confusing: Suppose in one zone we have a desert-scimitar in Player1's inventory, 2 desert-scimitars dropped in the zone, and a desert-scimitar on dead Player2's body that can be looted. So if someone were to run `!get desert-scimitar`, which desert-scimitar are they referring to? There may be a case where a player doesn't care which one they pick up, and it just chooses one at random. That is more complex and we can implement such functionality later. For now, we should have a way to select a specific item instance to pick up. This will allow users to know exactly what item they are interacting with when running a command so they don't make mistakes.
+
 ## Design
 To account for all these issues, we need to make each item instance more complex. As such, we will introduce the ItemInstance model, which can be subclassed to allow for various other instances. This gives our original many-to-many relationship much more capabilities, as before it was limited to representing all item instances the same.
 
 ### ItemInstance
 ItemInstance highlights the existence of an item at a particular location - either in an agent's inventory or dropped in a zone. When the ItemInstance is moved from one location to another, the field of the owning user or zone name is changed to null, allowing that row entry to be invalidated. Therefore, it would never get queried when we are searching for all the items in a zone or inventory.
+
+ItemInstance will include the following fields:
+- player_name: A foreign key that points to the name of the player whose inventory this ItemInstance is a part of. Exactly one of player_name and zone_name must be non-null.
+- zone_name: A foreign key that points to the name of the zone this ItemInstance is dropped in. Exactly one of player_name and zone_name must be non-null.
+- item_id: The id of the item that this ItemInstance is a type of.
+- reference_id: An id that will help to uniquely identify this ItemInstance. This will form a primary_key with item_id.
+- nickname: This will be set to None for now and will be optional. Later if we want to add functionality for nicknaming items in an inventory, we can add a unique constraint of (nickname, player_name) so players can name their items.
+
+With these changes, player inventories will become a collection of ItemInstances instead of Items. Additionally, we will append '-(reference_id)' to the end of every ItemInstance name in the game so it can be uniquely identified.
 
 ### WeaponInstance
 WeaponInstance is a subclass of ItemInstance. It is used to represent equip-able weapons while also including other statistics such as weapon condition, if it's poisoned, or if it has an arrow equipped with it, which the WeaponInstance will have a foreign key to reference. Another option is to make a subclass of WeaponInstance, BowInstance, which would separately handle the arrow.
