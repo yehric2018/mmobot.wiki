@@ -37,7 +37,7 @@ ItemInstance will include the following fields:
 - player_name: A foreign key that points to the name of the player whose inventory this ItemInstance is a part of. Exactly one of player_name and zone_name must be non-null.
 - zone_name: A foreign key that points to the name of the zone this ItemInstance is dropped in. Exactly one of player_name and zone_name must be non-null.
 - item_id: The id of the item that this ItemInstance is a type of.
-- reference_id: An id that will help to uniquely identify this ItemInstance. This will form a primary_key with item_id.
+- reference_id: An id that will help to uniquely identify this ItemInstance. This will form a unique constraint with item_id.
 - nickname: This will be set to None for now and will be optional. Later if we want to add functionality for nicknaming items in an inventory, we can add a unique constraint of (nickname, player_name) so players can name their items.
 
 With these changes, player inventories will become a collection of ItemInstances instead of Items. Additionally, we will append '-(reference_id)' to the end of every ItemInstance name in the game so it can be uniquely identified.
