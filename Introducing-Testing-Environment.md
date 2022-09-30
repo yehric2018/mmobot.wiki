@@ -1,5 +1,7 @@
 **NOTE:** Originally the plan was to introduce automated end to end testing - however, it is much simpler to create mocks of the bots and contexts for much simpler unit testing. Therefore, we will pivot towards utilizing mocks instead, allowing us to test without an additional discord server being created.
 
+Although some aspects of this project were implemented, most of it will be reconsidered by using mocks, which you can find detailed here:
+
 ## Background
 Manually testing throughout the development cycle can be a pain. Any change has the potential to break any part of the repository, and it is our hope that any version of the repository pushed onto Github is succeeding. As of now, we verify this by doing end to end testing on the development Discord server, which takes a lot of time and energy. By introducing automated testing, we can significantly reduce the effort by getting rid of the overhead of manual end to end testing.
 
