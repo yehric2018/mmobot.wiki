@@ -29,6 +29,6 @@ Making the database is pretty simple - just open up MySQL and run a `CREATE DATA
 ## Making the test bot
 The main functionality of the test bot is that it should respond to function calls we give to it that causes it to send a message to the desired channel. Then, the bot should be able to read the messages and determine whether the output is correct.
 
-In order to test different interactions, we need to create at least 3 different mock user bots that will send messages as well. The main testing bot can be one of these mock users, but for testing the !give command that currently exists, we will eventually want to create another bot that can only send 1 message.
+In order to test different interactions, we need to create at least 3 different mock user bots that will send messages as well. The main testing bot can be one of these mock users, but for testing the !give command that currently exists, we will eventually want to create another bot that can only send 1 message. Because the main testing bot should have the same functionality, we will make it a TestManagerBot, a subclass of TestBot that will give it more permissions to do things besides just sending messages.
 
 
