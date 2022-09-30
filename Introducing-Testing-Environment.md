@@ -5,13 +5,20 @@ Manually testing throughout the development cycle can be a pain. Any change has 
 
 ## Requirements
 ~~1. Create a personal Discord server/guild specifically for testing that is separate from personal dev server, staging, or production.~~
+
 2. Set up a testing database, then set environment variables specifically for testing.
-~~3. The bot used can be the same as dev, since there's no reason for them to run at the same time. If we add this bot to the testing server, it should respond to any command sent to the Discord server. **However, we need to make sure the bot writes to and reads from the testing database instead.**
-4. For each Discord command, we should create a testing bot that is able to run commands within the testing Discord server, as well as read the output from our test bot.
-5. The new testing bot should verify the output of the command bot matches what is expected.
-6. After running any test, we should purge all the messages in the server to start from a fresh state.
-7. We might consider adding some testing utils that will quickly add new items to the database.
-8. Be able to run a quick command that will run all the tests automatically for us.~~
+
+~~3. The bot used can be the same as dev, since there's no reason for them to run at the same time. If we add this bot to the testing server, it should respond to any command sent to the Discord server. **However, we need to make sure the bot writes to and reads from the testing database instead.**~~
+
+~~4. For each Discord command, we should create a testing bot that is able to run commands within the testing Discord server, as well as read the output from our test bot.~~
+
+~~5. The new testing bot should verify the output of the command bot matches what is expected.~~
+
+~~6. After running any test, we should purge all the messages in the server to start from a fresh state.~~
+
+~~7. We might consider adding some testing utils that will quickly add new items to the database.~~
+
+~~8. Be able to run a quick command that will run all the tests automatically for us.~~
 
 ## High Level Design
 This will be a multi-stage project that has many pieces. We should aim to split it into several different steps/commits.
