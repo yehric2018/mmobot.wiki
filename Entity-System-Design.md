@@ -14,4 +14,9 @@ The !info command is not yet implemented yet. Eventually it will be used to get 
 
 ### !guard command
 
-### 
+## Design
+We introduced a new model called "Entity" that all instantiable parts of the world inherit from. This includes players, monsters, monster instances, and general interactions. As such each entity has a unique ID that allows players to specify them without worrying about potential confusion from other fields. To make the ID easier to refer to, we convert this to a base36 string of numbers and lowercase letters, shortening the overall length of the ID that players can call. Finally, we prepend the ID with a '/' to make it distinguishable from other things such as item names.
+
+A few changes resulted from this:
+1. Player now has it's own entity ID that points to the entity table. This acts as the primary key for players, making it a subclass of entity. We still enforce that player names are unique.
+2. ItemInstances has been created as a type of entity, allowing us to distinguish very easily between two different items of the same type.
