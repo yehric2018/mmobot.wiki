@@ -1,1 +1,25 @@
-Coming soon
+## Background
+
+In a previous project which was left unfinished, we made steps towards allowing for the easy testing of Discord commands. However before we got to testing the commands, we have decided to pivot towards using a mock Discord server rather than a separate test server. There are several benefits to this:
+1. Waiting to send and read Discord messages will likely have high latency, which is not what we want for quick testing checks.
+2. Testing the main bot is not really necessary - all we need to test is the commands.
+3. Managing an entire server just for testing adds a lot of overhead and extra management, it would be good if developers only need to own a single Discord server.
+
+As a result, we will instead resort to making test files for each command at a time. For example, we will have a test_commands_inventory.py that will contain all tests related to inventory.
+
+## High Level Design
+
+### Concept of !move command
+
+To demonstrate how this would work, I will describe how the !move command would be mocked.
+
+!move takes in 4 arguments: bot, context, args, and engine.
+- Bot would be an instance of the MMOBot, however we will create a subclass of that called MockMMOBot - the only thing we need from this bot is the zones. In fact, since the rest of the properties of bot are pretty useless, we can probably just change the function headers for all these commands and just pass in zones instead of bot.
+- Context is a MockContext. In this particular !move function, we access context.author, context.channel.name, and context.guild.channels. We can set all of this up as a test fixture, then pass the MockContext into the function call. Additionally, we make several calls to context.send, which is async. To deal with this, we can simply override Context's send function to instead write a message to a stream. We will come up with a particular format to follow when writing to such mock channels.
+- Args is simply an array of strings, which should just include the zone name that we need to travel to. This will be relatively simple to include.
+- Engine allows us to read from the database. Eventually we might need to write to the database. For now, we will use the actually database since we have already set up a test database. We'll just need to make sure to clean everything up after each test is finished running.
+
+
+
+### What needs to be mocked?
+
