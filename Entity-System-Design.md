@@ -12,8 +12,6 @@ The !attack command is not yet implemented, but it is meant to be general purpos
 ### !info command
 The !info command is not yet implemented yet. Eventually it will be used to get more in-depth physical descriptions of people, monsters, events, etc. But we should also be able to use it on item instances - which we weren't initially planning to include as an entity. This creates an issue because when we run !info, we should have a quick way to tell if the query argument is of type item or type entity.
 
-### !guard command
-
 ## Design
 We introduced a new model called "Entity" that all instantiable parts of the world inherit from. This includes players, monsters, monster instances, and general interactions. As such each entity has a unique ID that allows players to specify them without worrying about potential confusion from other fields. To make the ID easier to refer to, we convert this to a base36 string of numbers and lowercase letters, shortening the overall length of the ID that players can call. Finally, we prepend the ID with a '/' to make it distinguishable from other things such as item names.
 
