@@ -4,7 +4,7 @@ Manually testing throughout the development cycle can be a pain. Any change has 
 ## Requirements
 1. Create a personal Discord server/guild specifically for testing that is separate from personal dev server, staging, or production.
 2. Set up a testing database, then set environment variables specifically for testing.
-3. The bot used can be the same as dev, since there's no reason for them to run at the same time. If we add this bot to the testing server, it should respond to any command sent to the Discord server.
+3. The bot used can be the same as dev, since there's no reason for them to run at the same time. If we add this bot to the testing server, it should respond to any command sent to the Discord server. **However, we need to make sure the bot writes to and reads from the testing database instead.**
 4. For each Discord command, we should create a testing bot that is able to run commands within the testing Discord server, as well as read the output from our test bot.
 5. The new testing bot should verify the output of the command bot matches what is expected.
 6. After running any test, we should purge all the messages in the server to start from a fresh state.
@@ -19,3 +19,8 @@ In case we want to add in new individual development or testing servers, it's a 
 Once this is set up, we can simply run the setup script whenever someone needs a Discord channel set up with the correct channels. If someone already has the correct channels and the script is run, the script should not make any changes to the server. Any example usage would be `python setup_server.py [SERVER_ID]`
 
 We can have our main command bot turn on to set up the server, though during this time the bot will not respond to any commands.
+
+### Creating the new Discord server
+This part should not require much coding. All we need to do is create a new Discord server for testing and add our command bot to listen on the new server. We run the previously created setup script to add all the channels onto it, then try running the command bot and run a few test commands to make sure it's working.
+
+### Setting up and attaching to a testing database
