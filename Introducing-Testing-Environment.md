@@ -25,3 +25,10 @@ This part should not require much coding. All we need to do is create a new Disc
 
 ### Setting up and attaching to a testing database
 Making the database is pretty simple - just open up MySQL and run a `CREATE DATABASE` command. But if we run setup_static.py, it will setup the dev instance instead of the test instance. So we should add an option to that script to populate the static data for the test database, or create an equivalent setup_static_test.py script that specifically sets up the test database. The first option seems most intuitive, but the problem is that we would have to remember to run the script every time before we are going to run tests. Still, we will use the first option for now, checking if we provide a --test option when running the command. If so, we read in `MYSQL_TEST_DATABASE_NAME` instead of `MYSQL_DATABASE_NAME` from the env file.
+
+## Making the test bot
+The main functionality of the test bot is that it should respond to function calls we give to it that causes it to send a message to the desired channel. Then, the bot should be able to read the messages and determine whether the output is correct.
+
+In order to test different interactions, we need to create at least 3 different mock user bots that will send messages as well. The main testing bot can be one of these mock users, but for testing the !give command that currently exists, we will eventually want to create another bot that can only send 1 message.
+
+
