@@ -30,14 +30,14 @@ Basically anything that we can't construct on our own needs to be mocked. Such c
 1. TextChannel
 2. Context
 3. Guild
-4. Role
+4. Role (this is optional, since we don't really use this yet)
 5. Member
 6. Message
 
 ### Project steps
 We can break this project into several steps.
 1. Create all the mock classes.
-2. Create tests for the MockTextChannel and MockContext classes.
+2. Create tests for the mock classes.
 3. Create util functions that can make quick modifications to the test database.
 4. Create tests for the !move command.
 5. Create tests for the !navigation command.
