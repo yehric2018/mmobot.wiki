@@ -32,7 +32,7 @@ Basically anything that we can't construct on our own needs to be mocked. Such c
 3. Guild
 4. Role (this is optional, since we don't really use this yet)
 5. Member
-6. Message
+6. Message (likely won't need since we just maintain a list of strings: also send doesn't take in a client, which prevents us from figuring out the message author)
 
 Note that in the discord.py library, these classes are immutable. We also don't have access to their constructors. This means we unfortunately cannot inherit from them as subclasses because we won't be able to modify many of the fields that need to be accessed. Therefore for now, we will just create new classes that have many of the same properties. Later, we can create a generic MMOMember, MMOContext, etc. that unions the discord type with the mock type, which should hopefully allow us to enforce types later on into the command functions.
 
