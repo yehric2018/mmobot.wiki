@@ -32,6 +32,7 @@ Basically anything that we can't construct on our own needs to be mocked. Such c
 3. Guild
 4. Role
 5. Member
+6. Message
 
 ### Project steps
 We can break this project into several steps.
