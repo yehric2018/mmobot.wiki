@@ -29,7 +29,7 @@ Now we need to deal with the channel change. First we send a message to our curr
 1. TextChannel
 2. Context
 
-### Project completion
+### Project steps
 We can break this project into several steps.
 1. Create the MockTextChannel and MockContext classes.
 2. Create tests for the MockTextChannel and MockContext classes.
