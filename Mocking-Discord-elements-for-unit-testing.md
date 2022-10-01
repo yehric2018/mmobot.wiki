@@ -19,7 +19,13 @@ To demonstrate how this would work, I will describe how the !move command would 
 - Args is simply an array of strings, which should just include the zone name that we need to travel to. This will be relatively simple to include.
 - Engine allows us to read from the database. Eventually we might need to write to the database. For now, we will use the actually database since we have already set up a test database. We'll just need to make sure to clean everything up after each test is finished running.
 
+Within the method, we start with some error checks that are mostly straightforward. We will need to create actual Member objects to place inside the context object, then test giving administrator privileges or no administrator privileges.
 
+Next, we establish a session in the database specified by the passed-in engine. We select the Zone to get all the nearby locations, which should be static data. We do simple check on the Zone and Zonepaths to ensure they are adjacent.
+
+Now we need to deal with the channel change. First we send a message to our current channel - this will need to be similar to the context.send that we mocked, so perhaps they can utilize the same test function that causes them to write to a mock stream. To create this version of send on the channels, we will create a mock subclass of TextChannel where we overwrite the send function. We will also need to do this with the destination channel. After this, we need to change the permissions of the channels. We don't need to mock these, since later we can just check the permissions to verify they are set correctly.
 
 ### What needs to be mocked?
+1. TextChannel
+2. Context
 
