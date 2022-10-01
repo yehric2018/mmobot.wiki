@@ -26,12 +26,16 @@ Next, we establish a session in the database specified by the passed-in engine. 
 Now we need to deal with the channel change. First we send a message to our current channel - this will need to be similar to the context.send that we mocked, so perhaps they can utilize the same test function that causes them to write to a mock stream. To create this version of send on the channels, we will create a mock subclass of TextChannel where we overwrite the send function. We will also need to do this with the destination channel. After this, we need to change the permissions of the channels. We don't need to mock these, since later we can just check the permissions to verify they are set correctly.
 
 ### What needs to be mocked?
+Basically anything that we can't construct on our own needs to be mocked. Such classes are normally constructed within discord.py by being retrieved from other calls, but since we don't use an actual Discord server, we need to create mocks for those things.
 1. TextChannel
 2. Context
+3. Guild
+4. Role
+5. Member
 
 ### Project steps
 We can break this project into several steps.
-1. Create the MockTextChannel and MockContext classes.
+1. Create all the mock classes.
 2. Create tests for the MockTextChannel and MockContext classes.
 3. Create util functions that can make quick modifications to the test database.
 4. Create tests for the !move command.
