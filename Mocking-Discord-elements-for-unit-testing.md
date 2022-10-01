@@ -29,3 +29,13 @@ Now we need to deal with the channel change. First we send a message to our curr
 1. TextChannel
 2. Context
 
+### Project completion
+We can break this project into several steps.
+1. Create the MockTextChannel and MockContext classes.
+2. Create tests for the MockTextChannel and MockContext classes.
+3. Create util functions that can make quick modifications to the test database.
+4. Create tests for the !move command.
+5. Create tests for the !navigation command.
+6. Create tests for the !inventory command.
+7. Create tests for the !give command.
+8. Create tests for the !name command.
