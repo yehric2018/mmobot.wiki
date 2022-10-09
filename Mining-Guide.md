@@ -21,4 +21,3 @@ Once a number of resources is chosen, the minable will give random types of reso
 - Gold
 - Diamond
 - Platinum
-Players with higher luck also have a decreased chance of getting stone. The amount of stone ignored from the overall composition is given by the equation: `(luck - 1) * 4`. Compared to the entire composition, this will not make much of a difference.
