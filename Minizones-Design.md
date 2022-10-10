@@ -11,5 +11,6 @@ There are several purposes that minizones can serve in our MMORPG:
 
 If we are to implement such functionality using threads, there are a various important features regarding threads that will guide our design:
 - If a Discord member loses access to the outer channel of the thread, they also lose access to the thread itself
-- Threads can have their own private and public permissions, and we can also change thread permissions as well
+- Threads can have their own private and public permissions, and we can also change permissions to create threads as well
 - When a bot is evaluating a command sent in a thread, context.channel.name = the name of the thread, NOT the name of the outer channel of the thread
+- If we pin a message within a thread, it pins the message to thread, but not the outer channel
