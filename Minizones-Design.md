@@ -47,5 +47,6 @@ Finally, we will need to run through to make sure we are accounting for minizone
 ## Dependencies
 This is going to be the next project that we implement, however some smaller features should be implemented before we add minizones:
 - The !drop command allows us to assign an item instance to a zone rather than to a player/entity. This will allow us to test if items are being assigned to minizones rather than zones when doing a drop.
+- The !get command allows a player to pick up an item instance in the zone that is not assigned to a player.
 - Rather than checking zone.names at the start of each command, we should instead do a more comprehensive check to see if the zone they are looking for exists.
 - We need the Player.zone to change every time we call the !move command.
