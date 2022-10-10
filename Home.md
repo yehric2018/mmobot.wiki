@@ -3,6 +3,6 @@
 ## Contents
 1. Overview
 2. World Map
-3. Commands Reference
+3. [Command Reference](https://github.com/yehric2018/mmobot/wiki/Command-Reference)
 4. Encyclopedia
 5. [Development and Design](https://github.com/yehric2018/mmobot/wiki/Development-and-Design)
