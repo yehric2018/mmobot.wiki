@@ -15,3 +15,14 @@ If we are to implement such functionality using threads, there are a various imp
 - When a bot is evaluating a command sent in a thread, context.channel.name = the name of the thread, NOT the name of the outer channel of the thread
 - If we pin a message within a thread, it pins the message to thread, but not the outer channel
 - When inside a thread, the user can still read and send messages to the main channel
+
+## Requirements
+
+Here is the main functionality we should aim to achieve with zones:
+- A player can create their own public thread - this does NOT count as a zone, and should be set up so it has a distinct name that will not overlap with other zones or minizones.
+- A player can enter a minizone with the !move command - such a minizone is called an "open minizone". These are represented as private threads in Discord, but anyone can join the thread/enter the minizone.
+- A player is able to perform any action in the minizone, and the resulting bot responses should be sent inside the minizone as well.
+- Item instances that are dropped in the minizone exist inside the minizone, not the outside zone.
+- Some static minizones will exist, getting created with all the other static zones using setup_static.py.
+- Minizones can also be crafted (i.e. a house), and finishing the recipe will create a new private thread inside the current zone with a unique name identifying it.
+- Players should automatically leave a minizone when they try to enter a new minizone by changing the read/write permissions - one player can only be in one minizone at a time.
