@@ -29,4 +29,5 @@ Here is the main functionality we should aim to achieve with zones:
 - Minizones can also be crafted (i.e. a house), and finishing the recipe will create a new private thread inside the current zone with a unique name identifying it.
 - Players should automatically leave a minizone when they try to enter a new minizone by changing the read/write permissions - one player can only be in one minizone at a time.
 - All the minizones need to be displayed when doing a !navigation command, even dynamically created minizones.
+- If a player is in a house (locked zone?), or in a zone that is being guarded, players who are not in the zone cannot attack the people in the minizone. Same with the other way around.
 - Mock minizones so we can use them in tests.
