@@ -16,6 +16,7 @@ If we are to implement such functionality using threads, there are a various imp
 - If we pin a message within a thread, it pins the message to thread, but not the outer channel
 - When inside a thread, the user can still read and send messages to the main channel
 - You don't join a thread until you send a message in it (for public threads)
+- We can deny a member from sending messages in the outer channel, but still allow them to send messages in the thread at the same time
 - **IMPORTANT: You need a level 2 Discord server to create private threads.**
 
 ## Requirements
@@ -31,3 +32,20 @@ Here is the main functionality we should aim to achieve with zones:
 - All the minizones need to be displayed when doing a !navigation command, even dynamically created minizones.
 - If a player is in a house (locked zone?), or in a zone that is being guarded, players who are not in the zone cannot attack the people in the minizone. Same with the other way around.
 - Mock minizones so we can use them in tests.
+
+## Demonstration: Guild Halls
+In the barracks zone, I'm hoping to dedicate some minizones as guild halls that the biggest guilds can rent out. Since these are pre-existing guilds, this will be an excellent starting point for reasoning how minizones will work. From here, I can work out the steps needed to make minizones a reality.
+
+First off, these are static minizones. We will begin by creating two guild hall minizones within the barracks, titled guild-hall-a and guild-hall-b. We will need to store these in the database with the other Zones so that entities can exist within a Minizone. We can simply indicate that a zone is a minizone with a 'is_minizone' boolean field. Since each minizone is contained in a larger zone, we can group the minizones under their respective zones when listing them in zones.db. Note this is only for static minizones, and we will need a way to create custom minizones later on.
+
+Once the minizones are in the database, and we've added them to the Discord server as channels (either manually or through setup_server.py), we need to enable moving to and from zones. Therefore, we will modify the !navigation command and the !move command. For !navigation, we need to show which minizones we can navigate to - these zones will be listed separately from the main zones to show they are going to open a thread instead. If they are currently in a main zone, the !move command will cause a user to "join" a thread by calling the thread.add_user function. If they are currently in a minizone, the !move command will cause the user to "leave" the thread by calling the thread.remove_user function. Additionally, joining a minizone will strip the write permissions for the user for the outer channel, and leaving a minizone will give those write permissions back.
+
+All minizones should probably be guardable by default. But whether or not they are locked will depend on if there's a locked door. Nevertheless, since we are guaranteeing that there is only one zone from which each minizone can be accessed, we don't really need to create zone-paths, but we do need to have some foreign key that indicates what the outer zone is.
+
+Finally, we will need to run through to make sure we are accounting for minizones in all of our commands. This includes reviewing all our tests and adding new cases that will generalize for minizones (although we probably only need to do this for the !move and !navigation commands). Note that we will likely need to change some of our logic to utilize the "zone" field rather than just seeing who is in the channel, since we don't want to allow people to be attacked from a main zone if they are in a minizone.
+
+## Dependencies
+This is going to be the next project that we implement, however some smaller features should be implemented before we add minizones:
+- The !drop command allows us to assign an item instance to a zone rather than to a player/entity. This will allow us to test if items are being assigned to minizones rather than zones when doing a drop.
+- Rather than checking zone.names at the start of each command, we should instead do a more comprehensive check to see if the zone they are looking for exists.
+- We need the Player.zone to change every time we call the !move command.
