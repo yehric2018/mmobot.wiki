@@ -50,3 +50,18 @@ This is going to be the next project that we implement, however some smaller fea
 - The !get command allows a player to pick up an item instance in the zone that is not assigned to a player.
 - Rather than checking zone.names at the start of each command, we should instead do a more comprehensive check to see if the zone they are looking for exists.
 - We need the Player.zone to change every time we call the !move command.
+
+## High Level Design
+
+### Static Minizones generation
+We will start by introducing three default minizones: guild-hall-a, guild-hall-b, and royal-bedroom. guild-hall-a and guild-hall-b are attached to the barracks, while royal-bedroom is attached to the royal palace. We will add these as part of zones.db underneath their corresponding outer zones, then they will be parsed as minizones in setup_static.py, added to the Zones table in the database. We will also modify setup_server.py, which will populate the Discord server with the threads which will represent the minizones.
+
+### Minizones in MySQL Database
+Minizones will be listed with all the other zones, however they will have a field called minizone_parent. This field will be null for normal zones, but for minizones it should point exactly to one non-minizone field. Then, we can add a relation on Zones called "minizones" which can expand all the minizones we can travel to from that particular location.
+
+### !navigation and !move commands
+Since we changed our code to check for category, all individual commands are already currently working under threads - we will only need to change the !navigation and !move commands.
+
+For the !navigation command, we also want to list out the minizones/subzones that we can travel to. Since we added the minizones relationship to the Zone model, we can easily just iterate through these. But if we are in a minizone, we should do this differently, since we don't utilize ZonePaths. We check if a Zone's minizone_parent field is NULL: If it is, we read both the minizones and navigation fields. If it is not null, we only list out the parent-zone field, since it's the only place we can go to from within the minizone.
+
+For the !move command, we need to support moving from the zone to the minizone and back. Note that we don't have access to private threads yet, so we sort of have to mock this functionality. For moving from a zone to a minizone, we simply lock the write functionality of the main zone channel, and add the user to the thread so they can write in the thread. Note that with this, they can still read messages in the main channel, which is what we want. However, users in the main channel cannot interact with members in the minizone thread unless they also move to the minizone thread. For moving from a minizone to a zone, we can simply remove the moving user from the thread and grant them write access. Moving will also move the player's zone name as always.
