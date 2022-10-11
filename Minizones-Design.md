@@ -68,3 +68,9 @@ For the !move command, we need to support moving from the zone to the minizone a
 
 ### !give command
 In the previous section, I mentioned that players in a the main zone should not be able to interact with the players in a minizone (though mentions will still be ok). The only command that allows for two player interaction as of now is the give command, which checks the channel's members to see if interaction is possible rather than comparing the player's zone field. If we change the functionality to the latter, it will automatically disable zone to minizone interactions since the zone name will be different. So we should complete this as a first step before moving towards introducing minizones.
+
+### Modifying on_thread_join and on_thread_leave
+Since we aren't able to support private threads yet, for now we will support players joining and leaving threads. Joining a thread should invoke functionality identical to moving from a zone to a minizone, and leaving a thread should invoke the opposite functionality. This type of functionality should continue to exist even when we bring in private threads.
+
+### !zzcreateminizone command
+In order to test being able to create a minizone, we will add a command that grants the ability to create a non-static zone. This command will simply take the name of a zone, and if that zone doesn't exist yet, we will create a thread with the corresponding name in the channel that can be joined.
