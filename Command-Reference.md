@@ -23,18 +23,58 @@ Usage(s):
 The drop command removes the designated item from the player's inventory and moves it as part of the outside zone. If the dropped item is currently equipped, the item will become unequipped.
 
 ## !equip
+```
+Usage(s):
+    !equip <item id>
+    !equip <item name>
+    !equip <inventory index>
+```
+
+The equip command will move an equip-able item from your inventory to the corresponding equipment slot (only weapons for now). This only works for items that are currently in your inventory and are able to be equipped.
 
 ## !give
+```
+Usage(s):
+    !give <player_name> <item id>
+    !give<player_name> <item name>
+    !give<player_name> <inventory index>
+```
+
+Give an item in your current inventory to a designated other player.
 
 ## !here
+```
+Usage(s):
+    !here
+```
+
+Displays information about the current zone - including navigation, interactions, and loot.
 
 ## !inventory
+```
+Usage(s):
+    !inventory
+```
+
+List out the items currently in your inventory.
 
 ## !move
+```
+Usage(s):
+    !move <zone_name>
+```
+
+Moves the player from the current zone to an adjacent zone.
 
 ## !name
 
 ## !navigation
+```
+Usage(s):
+    !navigation
+```
+
+Display the names of zones that are reachable from the zone the player is currently in.
 
 ## !pickup
 
