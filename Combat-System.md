@@ -48,3 +48,8 @@ With these in mind, here is how the defense score is calculated:
 defense_score = 30 + fighting_skill + weapon_skill + 0.6 * dexterity + 0.4 * mobility + weapon_bonus + luck
 defense_score = floor(1.0, endurance / max_endurance) * floor(1.0, hp / max_hp) * defense_score
 ```
+
+Using our attack and defense scores, we get the final percentage chance of landing a hit:
+```
+hit_chance = 50 + attack_score - defense_score
+```
