@@ -16,6 +16,7 @@ The `offense_score` takes the following into account:
   - Swords: + 40
   - Daggers: + 10
   - Axes: + 20
+  - Spears: + 50
 - The strength of the attack: Having greater strength will counteract the impact of carrying heavier items
 - The weight of the attacker's overall inventory: Having a lighter inventory will make the attacker more agile, raising the offense score.
 - Time since the attacker's last attack: There is a cooldown after an attack is performed based on the weapon's weight, and if another attack occurs during this cooldown, it is less likely to land.
@@ -37,6 +38,7 @@ The `defense_score` takes the following into account:
   - Swords: + 40
   - Daggers: + 10
   - Axes: + 20
+  - Spears: + 50
 - The weight of the defender's overall inventory: Having a lighter inventory will make the defender more agile, raising the defense score.
 - Time since the defender's last attack: If the defender attacked recently, their defense score decreases by 10 for a short time window
 - The luck of the defender has a small impact
