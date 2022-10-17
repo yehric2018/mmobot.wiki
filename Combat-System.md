@@ -30,9 +30,9 @@ attack_score = floor(1.0, endurance / max_endurance) * floor(1.0, hp / max_hp) *
 The `defense_score` takes the following into account:
 - The fighting skill of the defender
 - The weapon skill of the defender: Based on which weapon type is equipped
-- The dexterity of the attacker
-- The mobility of the attacker: Has a greater impact for defense
-- The current HP and endurance of the attacker: Having lower HP and endurance makes it harder to dodge
+- The dexterity of the defender
+- The mobility of the defender: Has a greater impact for defense
+- The current HP and endurance of the defender: Having lower HP and endurance makes it harder to dodge
 - The type of weapon: Weapons generally have a better a better defense score and will offer a bonus
   - Swords: + 40
   - Daggers: + 10
