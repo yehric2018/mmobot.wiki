@@ -8,6 +8,7 @@ When an !attack command is issued by an attacker on a defender, the attacker has
 
 The `offense_score` takes the following into account:
 - The fighting skill of the attacker
+- The weapon skill of the attacker: Based on which weapon type is equipped
 - The dexterity of the attacker
 - The mobility of the attacker
 - The current HP and endurance of the attacker: Having lower HP and endurance makes it harder to land hits
@@ -22,6 +23,26 @@ The `offense_score` takes the following into account:
 
 With these in mind, here is how the offense score is calculated:
 ```
-attack_score = 2.0 * fighting_skill + 0.45 * dexterity + 0.15 * mobility + weapon_bonus + luck
+attack_score = fighting_skill + weapon_skill + 0.45 * dexterity + 0.15 * mobility + weapon_bonus + luck
 attack_score = floor(1.0, endurance / max_endurance) * floor(1.0, hp / max_hp) * attack_score
+```
+
+The `defense_score` takes the following into account:
+- The fighting skill of the defender
+- The weapon skill of the defender: Based on which weapon type is equipped
+- The dexterity of the attacker
+- The mobility of the attacker: Has a greater impact for defense
+- The current HP and endurance of the attacker: Having lower HP and endurance makes it harder to dodge
+- The type of weapon: Weapons generally have a better a better defense score and will offer a bonus
+  - Swords: + 40
+  - Daggers: + 10
+  - Axes: + 20
+- The weight of the defender's overall inventory: Having a lighter inventory will make the defender more agile, raising the defense score.
+- Time since the defender's last attack: If the defender attacked recently, their defense score decreases by 10 for a short time window
+- The luck of the defender has a small impact
+
+With these in mind, here is how the defense score is calculated:
+```
+defense_score = 30 + fighting_skill + weapon_skill + 0.6 * dexterity + 0.4 * mobility + weapon_bonus + luck
+defense_score = floor(1.0, endurance / max_endurance) * floor(1.0, hp / max_hp) * defense_score
 ```
