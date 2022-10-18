@@ -45,6 +45,10 @@ Improves general skill when using a bow and arrow.
 
 Increases offense score when you attack someone first.
 
+### shield-bash
+- Max: 5 points
+Adds a chance to "topple" any opponent if they miss an attack on you based on a strength comparison. Toppling an enemy lowers their defense score for a short duration.
+
 ### stealth
 - Max: 5 points
 
@@ -52,10 +56,33 @@ When maxed, allows you to move through zones without alerting other players.
 
 ## Crafting skills
 
+### cooking
+- Max: 50 points
+
+Increases success rate when crafting/cooking food items.
+
+### weaving
+- Max: 50 points
+
+Increases success rate when crafting fabric, attire, and other cloth-like items.
+
 ### smithing
 - Max: 50 points
 
-Improves several aspects of the general blacksmithing process, including forge welding and hammering.
+Improves several aspects of the general blacksmithing process, including forge welding and hammering. Increases success rate when crafting things with metals.
+
+### masonry
+- Max: 50 points
+
+Increases success rate when crafting things out of stone.
+
+### carpentry
+- Max: 50 points
+Increases success rate when crafting things out of wood.
+
+### milling
+- Max: 30 points
+Increases quality of flour when crafting.
 
 ## Farming skills
 
