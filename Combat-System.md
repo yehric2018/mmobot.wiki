@@ -45,7 +45,7 @@ The `defense_score` takes the following into account:
 
 With these in mind, here is how the defense score is calculated:
 ```
-defense_score = 30 + fighting_skill + weapon_skill + 0.6 * dexterity + 0.4 * mobility + weapon_bonus + luck
+defense_score = 30 + fighting_skill + weapon_skill + 0.5 * dexterity + 0.4 * mobility + weapon_bonus + luck
 defense_score = floor(1.0, endurance / max_endurance) * floor(1.0, hp / max_hp) * defense_score
 ```
 
@@ -53,3 +53,9 @@ Using our attack and defense scores, we get the final percentage chance of landi
 ```
 hit_chance = 50 + attack_score - defense_score
 ```
+
+### Dealing damage
+
+If the attacking player scores a hit, they have a chance to deal damage to the opponent. This is determined primarily by the lethality of the attacking weapon and the attire of the defending player.
+
+The defender's attire will give a percentage chance of hitting an armored region or a non-armored region. If the attacker hits an armored region, the attire's armor stat will be compared against the attacker's strength. If the attacker's strength is lower, no damage is dealt, but if the strength is higher, the attire is pierced, and the weapon's lethality is dealt to the player. If the attacker hits a non-armored region, the lethality is dealt as normal, but a strength bonus is applied as damage to the defender.
