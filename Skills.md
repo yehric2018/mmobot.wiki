@@ -28,6 +28,16 @@ Similar to sword-mastery, but applies when an axe is equipped. This also makes i
 - Max: 5 points
 When maxed, allows you to move through zones without alerting other players.
 
+## Marksman-related Skills
+
+### marksmanship
+- Max: 50 points
+Improves general aim when using bows, throwable weapons, etc.
+
+### bow-skills
+- Max: 30 points
+Improves general skill when using a bow and arrow.
+
 ## Miscellaneous skills
 ### lockpicking
 - Max: 30 points
