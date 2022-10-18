@@ -64,8 +64,18 @@ Improves several aspects of the general blacksmithing process, including forge w
 
 Increases mining score when mining, making you more likely to discover more resources.
 
+### logging
+- Max: 30 points
+
+Makes it easier to cut down trees.
+
 ## Miscellaneous skills
 ### lockpicking
 - Max: 30 points
 
 Makes it easier to pick locks. At max level, will offer 6 digits in the code for unlocking things with a lockpick.
+
+### firemaker
+- Max: 5 points
+
+Increases success rate in crafting fires.
