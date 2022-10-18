@@ -40,8 +40,11 @@ Increases offense score when you attack someone first.
 - Max: 5 points
 When maxed, allows you to move through zones without alerting other players.
 
-## Marksman-related Skills
+## Crafting skills
 
+### blacksmithing
+- Max: 50 points
+Improves several aspects of the general blacksmithing process, including forge welding and hammering.
 
 ## Miscellaneous skills
 ### lockpicking
