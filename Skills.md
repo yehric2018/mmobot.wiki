@@ -46,6 +46,12 @@ When maxed, allows you to move through zones without alerting other players.
 - Max: 50 points
 Improves several aspects of the general blacksmithing process, including forge welding and hammering.
 
+## Farming skills
+
+### mining
+- Max: 30 points
+Increases mining score when mining, making you more likely to discover more resources.
+
 ## Miscellaneous skills
 ### lockpicking
 - Max: 30 points
