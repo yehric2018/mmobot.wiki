@@ -12,9 +12,23 @@ Increases your chance of dodging attacks. Leveling this up will increase your de
 - Max: 30 points
 Increases general fighting skills when a sword is equipped. This mostly impacts offense_score and damage when a sword is equipped, and has some impact on your defense score.
 
-### knife-master
+### knife-mastery
 - Max: 30 points
-Similar to sword-mastery, but applies when a knife is equipped.
+Similar to sword-mastery, but applies when a knife is equipped. This also makes it easier to cut things for other tasks using a knife.
+
+### spear-mastery
+- Max: 30 points
+Similar to sword-mastery, but applies when a spear is equipped.
+
+### axe-mastery
+- Max: 30 points
+Similar to sword-mastery, but applies when an axe is equipped. This also makes it easier to chop down trees when using an axe.
 
 ### stealth
 - Max: 5 points
+When maxed, allows you to move through zones without alerting other players.
+
+## Miscellaneous skills
+### lockpicking
+- Max: 30 points
+Makes it easier to pick locks. At max level, will offer 6 digits in the code for unlocking things with a lockpick.
