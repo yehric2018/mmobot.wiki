@@ -82,7 +82,13 @@ Increases success rate when crafting things out of wood.
 
 ### milling
 - Max: 30 points
+
 Increases quality of flour when crafting.
+
+### locksmithing
+- Max 30 points
+
+Increases quality of locks and keys when crafting.
 
 ## Farming skills
 
