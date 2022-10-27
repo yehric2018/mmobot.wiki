@@ -35,7 +35,7 @@ Similar to sword-mastery, but applies when a spear is equipped.
 
 Similar to sword-mastery, but applies when an axe is equipped. This also makes it easier to chop down trees when using an axe.
 
-### bow-skills
+### bow-mastery
 - Max: 30 points
 
 Improves general skill when using a bow and arrow.
@@ -80,6 +80,21 @@ Increases success rate when crafting things out of stone.
 - Max: 50 points
 Increases success rate when crafting things out of wood.
 
+### baking
+- Max: 30 points
+
+Increases the quality of baked consumables when crafting.
+
+### winemaking
+- Max: 30 points
+
+Increases the quality of alcoholic beverages when crafting.
+
+### medicine
+- Max: 30 points
+
+Increases the quality of medical drugs when crafting.
+
 ### milling
 - Max: 30 points
 
@@ -108,7 +123,7 @@ Makes it easier to cut down trees.
 
 Makes it easier to pick locks. At max level, will offer 6 digits in the code for unlocking things with a lockpick.
 
-### firemaker
+### firemaking
 - Max: 5 points
 
 Increases success rate in crafting fires.
