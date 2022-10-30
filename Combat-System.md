@@ -58,4 +58,4 @@ hit_chance = 50 + attack_score - defense_score
 
 If the attacking player scores a hit, they have a chance to deal damage to the opponent. This is determined primarily by the lethality of the attacking weapon and the attire of the defending player.
 
-The defender's attire will give a percentage chance of hitting an armored region or a non-armored region. If the attacker hits an armored region, the attire's armor stat will be compared against the attacker's strength. If the attacker's strength is lower, no damage is dealt, but if the strength is higher, the attire is pierced, and the weapon's lethality is dealt to the player. If the attacker hits a non-armored region, the lethality is dealt as normal, but a strength bonus is applied as damage to the defender.
+The defender's attire will give a percentage chance of hitting an armored region or a non-armored region. If the attacker hits an armored region, the attire's armor stat will be subtracted from the weapon damage. Otherwise, the attack will deal the normal weapon damage. Regardless of if the attack hits attire or not, the player's implicit armor stat will be applied.
