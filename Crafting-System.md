@@ -8,7 +8,12 @@ The categories of crafting are:
 - Carpentry: Creating items out of wood
 
 ## Example: Constructing an iron sword
-1. Need to have the proper ingredients: 5 iron-ore, a fire source
-2. Use one of the base ingredients to turn into an iron-sword base
-3. Continue to add ingredients to the iron-sword base until all the ingredients have been added
-4. Finish crafting the sword, the success rate will be based on the blacksmithing skill level and other factors
+1. Need to have the proper ingredients: 5 iron-ore
+2. Run a !craft iron-sword command, listing out all the ingredients you will use
+3. If all the proper ingredients are present, the success rate of crafting will be based on the following factors:
+  - If a fire source reference is included in the ingredient list, the chance of success will increase greatly
+  - Smithing skills and other skills to make the weapon
+  - Dexterity will have a big impact on crafting success
+  - Being in good physical condition: high HP and high endurance
+4. If the crafting is successful, you will lose all the items in your inventory related to that, and you will gain an iron-sword!
+5. If the crafting is unsuccessful, you lose approximately 30% of the items you used to craft at random
