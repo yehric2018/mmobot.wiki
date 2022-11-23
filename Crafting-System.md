@@ -11,9 +11,12 @@ The categories of crafting are:
 1. Need to have the proper ingredients: 5 iron-ore
 2. Run a !craft iron-sword command, listing out all the ingredients you will use
 3. If all the proper ingredients are present, the success rate of crafting will be based on the following factors:
-  - If a fire source reference is included in the ingredient list, the chance of success will increase greatly
-  - Smithing skills and other skills to make the weapon
-  - Dexterity will have a big impact on crafting success
-  - Being in good physical condition: high HP and high endurance
+    - If a fire source reference is included in the ingredient list, the chance of success will increase greatly
+    - Smithing skills and other skills to make the weapon
+    - Dexterity will have a big impact on crafting success
+    - Being in good physical condition: high HP and high endurance
 4. If the crafting is successful, you will lose all the items in your inventory related to that, and you will gain an iron-sword!
 5. If the crafting is unsuccessful, you lose approximately 30% of the items you used to craft at random
+
+## Crafting recipes
+Each recipe will have a crafting time and crafting difficulty. The time will determine how long you need to craft for, and the difficulty works with your skill level, dexterity, etc. to determine the success rate of the recipe. Crafting time is also variable based on the crafter's skill level.
