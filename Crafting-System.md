@@ -20,4 +20,9 @@ The categories of crafting are:
 5. If the crafting is unsuccessful, you lose approximately 30% of the items you used to craft at random
 
 ## Crafting recipes
+The items in a crafting recipe fall under 3 categories:
+- Components: Items that are used up in the recipe to construct the item.
+- Tools: Optional items that are not used up in the recipe and are not required. If they are included, they will increase the chance of recipe success, as well as the quality of the finished item.
+- Handheld: An item that you equip in the weapon slot when crafting. If the proper tool is equipped, this will increase the chance of recipe success, as well as the quality of the finished item.
+
 Each recipe will have a crafting time and crafting difficulty. The time will determine how long you need to craft for, and the difficulty works with your skill level, dexterity, etc. to determine the success rate of the recipe. Crafting time is also variable based on the crafter's skill level.
