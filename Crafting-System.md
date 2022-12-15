@@ -72,3 +72,5 @@ Therefore, cooking is probably something we should implement later - although we
 ### Demonstration 3: Crafting a brick-house
 
 ### Demonstration 4: Crafting an iron-sword
+
+### Demonstration 5: Crafting a scholars-robe
