@@ -8,10 +8,11 @@ The categories of crafting are:
 - Carpentry: Creating items out of wood
 
 ## Example: Constructing an iron sword
-1. Need to have the proper ingredients: 5 iron-ore
+1. Need to have the proper ingredients: 1 iron-sword-billet
 2. Run a !craft iron-sword command, listing out all the ingredients you will use
 3. If all the proper ingredients are present, the success rate of crafting will be based on the following factors:
-    - If a fire source reference is included in the ingredient list, the chance of success will increase greatly
+    - If the iron-sword-billet was heated very recently, the chance of success will increase greatly
+    - If a hammer reference is included in the ingredient list, the chance of success will increase greatly
     - Smithing skills and other skills to make the weapon
     - Dexterity will have a big impact on crafting success
     - Being in good physical condition: high HP and high endurance
