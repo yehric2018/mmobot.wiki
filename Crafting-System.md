@@ -78,5 +78,6 @@ Here is the recipe for the scholars-robe, a robe intended to be worn by more wea
 - Components: silk-thread * 15, leather * 2, purple-snail-dye, golden-dye
 - Tools: None
 - Handheld: None
-- Baseline: 0
+- Baseline: 0 (or a negative number, since this is a more difficult recipe)
 - Skill(s): weaving, dyeing
+This one is pretty self-explanatory - the only added complexity is that the skill of the crafter will also determine the quality of the finished product, just like food. The quality of the ingredients will not impact the final product much since we don't anticipate the ingredients will even have a quality attribute.
