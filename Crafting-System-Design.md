@@ -13,6 +13,66 @@ The crafting system is universal in that every type of crafting will utilize the
   - List of handhelds and how they will factor into the success rate
   - Assessment of how certain skills factor into the success rate
   - A baseline difficulty for each recipe
+
+## Demonstrations
+### Demonstration 1: Crafting a stone-handaxe
+We use the stone-handaxe as an example because it is one of the easiest items to craft, and it doesn't require many items.
+
+The player will run a command like `!craft stone-handaxe /abc`. A crafting score will be determined, then we determine if the recipe succeeded or not. Based on the outcome, we will update the player's inventory and update the player on the frontend.
+
+When the craft command gets executed by a player, we begin by searching up the recipe they provided. This recipe will likely be listed out in a file specifically for stone-handaxe, which will list out all the possible recipes for stone-handaxe. For now, stone-handaxe will have two recipes:
+- Recipe 1:
+  - Components: 2 stone
+  - Tools: None
+  - Handheld: None
+  - Baseline: 30
+  - Skill(s): Knapping * 1.0 (This means having 0 knapping skill will result in a 30% chance of success, while 30 knapping skill will result in a 60% chance of success)
+- Recipe 2:
+  - Components: 1 stone
+  - Tools: None
+  - Handheld: Knife/Handaxe (If a knife/handaxe is equipped, add the item's craft bonus to the crafting score. The stone-handaxe has a craft score of 60)
+  - Baseline: 0
+  - Skill(s): Knapping * 1.0 (This means having 0 knapping skill will result in 0% + knife craft chance of success, while 30 knapping skill will result in 30% + knife craft chance of success)
+
+If a single stone is provided for the craft command, then the first recipe will be executed. If two stones are provided, then the second recipe will be executed. In this case, it's better to do recipe 2 if you have the right handheld, but recipe 1 will be good if you have several stones with no handhelds available.
+
+The bot will match the ingredients to a recipe, then use the included items to compute the crafting score, which will be done in a separate utility function. This will require us to pull up the player's stats and skills from the database to include in our calculations. Once this is run, we run RNG to figure out if the crafting was successful or not.
+
+This is an example of knapping, which is a very simple type of crafting. As such, the knapping skill maxes at 30. We also need to introduce a KNAPPING_SCORE_RATIO that will determine how much a knapping skill point will increase the crafting score by. For now, the score ratio is 1.0.
+
+### Demonstration 2: Crafting sourdough-bread
+Here is the main recipe for sourdough-bread:
+- Components: dough
+- Tools: oven
+- Handheld: None
+- Baseline: 0
+- Skill(s): Baking, Cooking
+Fun Fact: You can make dough by mixing flour and bread. You can make flour using wheat.
+
+Cooking is MUCH more complex than knapping. Some extra complexity that cooking entails includes:
+- The quality of the food depends on the quality of the ingredients
+- Other factors of the ingredients affects the quality of the food: in this case, giving the dough time to rise over time will lead to better bread)
+- Extra ingredients can be added to the bread to make it taste better, such as salt, or we can add poison to the dough potentially to kills someone with the bread
+Therefore, cooking is probably something we should implement later - although we should plan for the introduction of cooking.
+
+### Demonstration 3: Crafting a brick-house
+
+### Demonstration 4: Crafting an iron-axe
+Here is the recipe for the iron-axe:
+- Components: iron-axe-head * 1, wooden-axe-handle * 1
+- Tools: None
+- Handheld: None
+- Baseline: 50
+Skill(s): hafting (A very simple skill that maxes at 5 skill points. Each skill point increases the success rate by 10%, so skill ratio is 10)
+
+### Demonstration 5: Crafting a scholars-robe
+Here is the recipe for the scholars-robe, a robe intended to be worn by more wealthy players:
+- Components: silk-thread * 15, leather * 2, purple-snail-dye, golden-dye
+- Tools: None
+- Handheld: None
+- Baseline: 0 (or a negative number, since this is a more difficult recipe)
+- Skill(s): weaving, dyeing
+This one is pretty self-explanatory - the only added complexity is that the skill of the crafter will also determine the quality of the finished product, just like food. The quality of the ingredients will not impact the final product much since we don't anticipate the ingredients will even have a quality attribute.
   - OPTIONAL: A way to make certain recipes take longer to craft than others (as of now, crafting will be instant)
 - Once the crafting command is run, a crafting score is computed using the player's skills, stats, and crafting items. The crafting score resembles the chance of the recipe succeeding.
 - If the crafting fails, each component in the recipe has a 30% chance of being lost/destroyed.
