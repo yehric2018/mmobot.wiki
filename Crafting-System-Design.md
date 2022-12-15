@@ -14,3 +14,6 @@ The crafting system is universal in that every type of crafting will utilize the
   - Assessment of how certain skills factor into the success rate
   - A baseline difficulty for each recipe
   - OPTIONAL: A way to make certain recipes take longer to craft than others (as of now, crafting will be instant)
+- Once the crafting command is run, a crafting score is computed using the player's skills, stats, and crafting items. The crafting score resembles the chance of the recipe succeeding.
+- If the crafting fails, each component in the recipe has a 30% chance of being lost/destroyed.
+- If the crafting succeeds, each component in the recipe is destroyed, and a new item is added to the user's inventory (or dropped on the ground if it is too big).
