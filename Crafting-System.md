@@ -71,7 +71,13 @@ Therefore, cooking is probably something we should implement later - although we
 
 ### Demonstration 3: Crafting a brick-house
 
-### Demonstration 4: Crafting an iron-sword
+### Demonstration 4: Crafting an iron-axe
+Here is the recipe for the iron-axe:
+- Components: iron-axe-head * 1, wooden-axe-handle * 1
+- Tools: None
+- Handheld: None
+- Baseline: 50
+Skill(s): hafting (A very simple skill that maxes at 5 skill points)
 
 ### Demonstration 5: Crafting a scholars-robe
 Here is the recipe for the scholars-robe, a robe intended to be worn by more wealthy players:
