@@ -28,3 +28,8 @@ The items in a crafting recipe fall under 3 categories:
 For the iron-sword recipe above, the iron-sword-billet is the only component in the recipe. The anvil is a tool, and the only tool for this recipe. Finally, the handheld is the hammer. The quality of the tool and handheld will both also contribute to the success chance for the recipe.
 
 Each recipe will have a crafting time and crafting difficulty. The time will determine how long you need to craft for, and the difficulty works with your skill level, dexterity, etc. to determine the success rate of the recipe. Crafting time is also variable based on the crafter's skill level.
+
+### Demonstration 1: Crafting a stone-handaxe
+We use the stone-handaxe as an example because it is one of the easiest items to craft, and it doesn't require many items.
+
+The player will run a command like `!craft stone-handaxe /abc`. A crafting score will be determined, then we determine if the recipe succeeded or not. Based on the outcome, we will update the player's inventory and update the player on the frontend.
