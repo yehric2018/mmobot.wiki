@@ -55,7 +55,16 @@ Cooking is MUCH more complex than knapping. Some extra complexity that cooking e
 - Extra ingredients can be added to the bread to make it taste better, such as salt, or we can add poison to the dough potentially to kills someone with the bread
 Therefore, cooking is probably something we should implement later - although we should plan for the introduction of cooking.
 
-### Demonstration 3: Crafting a brick-house
+### Demonstration 3: Crafting a small-cottage
+Here is how you would create a small-cottage, which would act as a minizone once constructed.
+- Components: large-brick-wall * 4, stone-roof, wood * 10, chimney
+- Tools: None
+- Handheld: None
+- Baseline:
+- Skill(s): masonry, carpentry
+There may be several other recipes available for this specific structure. Once constructed, rather than going into inventory, the new small-cottage will show up as a minizone that players can go inside. This recipe is not necessarily finished - we might want to add a door later on, or have a way to repair the cottage later if it gets damaged. As such, it would be useful to include an upgrade command, which allows the small-cottage to take in extra material to change some features of it. We won't expect this structure to get damaged easily (unless a large monster comes in and knocks it over, or if someone crafts a battering ram to destroy it), but a simpler house like a tent made of sticks would have a much harder time.
+
+Another issue with such structures that take a long time to build is that we may want to increment on it over time for the initial construction. The same may go for other items as well. This would allow us to create an initial structure and continue adding bricks to it rather than build the structure all at once. Therefore, we should add support to create some sort of base structure that gets upgraded to the small-cottage after a while. This base structure would already take up space in the surrounding zone such that upgrading it would not modify the space taken up by it. And if we want, we could later destroy the structure to free the space up again.
 
 ### Demonstration 4: Crafting an iron-axe
 Here is the recipe for the iron-axe:
