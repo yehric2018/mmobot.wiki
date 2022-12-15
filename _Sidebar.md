@@ -1,7 +1,7 @@
-# Home
+Home
 
-# World Map
+World Map
 
-# Encyclopedia
+Encyclopedia
 
-# Development and Design
+Development and Design
