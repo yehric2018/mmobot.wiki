@@ -8,4 +8,4 @@ World Map
 
 [Encyclopedia](https://github.com/yehric2018/mmobot/wiki/Encyclopedia)
 
-Development and Design
+[Development and Design](https://github.com/yehric2018/mmobot/wiki/Development-and-Design)
