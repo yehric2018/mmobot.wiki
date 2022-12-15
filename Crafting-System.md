@@ -12,7 +12,8 @@ The categories of crafting are:
 2. Run a !craft iron-sword command, listing out all the ingredients you will use
 3. If all the proper ingredients are present, the success rate of crafting will be based on the following factors:
     - If the iron-sword-billet was heated very recently, the chance of success will increase greatly
-    - If a hammer reference is included in the ingredient list, the chance of success will increase greatly
+    - If an anvil reference is included in the ingredient list, the chance of success will increase greatly
+    - If a hammer is currently equipped, the chance of success will increase greatly
     - Smithing skills and other skills to make the weapon
     - Dexterity will have a big impact on crafting success
     - Being in good physical condition: high HP and high endurance
@@ -24,5 +25,6 @@ The items in a crafting recipe fall under 3 categories:
 - Components: Items that are used up in the recipe to construct the item.
 - Tools: Optional items that are not used up in the recipe and are not required. If they are included, they will increase the chance of recipe success, as well as the quality of the finished item.
 - Handheld: An item that you equip in the weapon slot when crafting. If the proper tool is equipped, this will increase the chance of recipe success, as well as the quality of the finished item.
+For the iron-sword recipe above, the iron-sword-billet is the only component in the recipe. The anvil is a tool, and the only tool for this recipe. Finally, the handheld is the hammer. The quality of the tool and handheld will both also contribute to the success chance for the recipe.
 
 Each recipe will have a crafting time and crafting difficulty. The time will determine how long you need to craft for, and the difficulty works with your skill level, dexterity, etc. to determine the success rate of the recipe. Crafting time is also variable based on the crafter's skill level.
