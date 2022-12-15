@@ -77,7 +77,7 @@ Here is the recipe for the iron-axe:
 - Tools: None
 - Handheld: None
 - Baseline: 50
-Skill(s): hafting (A very simple skill that maxes at 5 skill points)
+Skill(s): hafting (A very simple skill that maxes at 5 skill points. Each skill point increases the success rate by 10%, so skill ratio is 10)
 
 ### Demonstration 5: Crafting a scholars-robe
 Here is the recipe for the scholars-robe, a robe intended to be worn by more wealthy players:
