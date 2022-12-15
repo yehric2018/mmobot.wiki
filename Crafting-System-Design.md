@@ -96,3 +96,5 @@ Next up, we need to add some crafting util functions to compute a crafting score
 
 ## Dependencies
 Based on the above demonstrations and high-level design, this project will take a LONG time to implement, mostly due to the wide variety of items in the game. We want to make sure to allow support for most of the items we want ahead of time so we don't need to worry about large-scale redesigns to our crafting architecture later. As such, we must split it into smaller chunks so we can iterate over time to make progress towards an immersive crafting system.
+- Gathering: Be able to pick up various resources from fields and trees, such as berries and wheat which would be used in recipes. This is going to be very similar to mining, except you don't really need an item for it (although your chances of success will improve if you have a knife equipped).
+- Chopping Trees: You can chop down trees within a grove to extract a large amount of wood or resources all at once. Not that doing this will likely slow down the production of wood and other resources from that grove, and if all trees in that grove cease to exist, the grove will no longer yield any resources.
