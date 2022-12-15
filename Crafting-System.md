@@ -75,8 +75,8 @@ Therefore, cooking is probably something we should implement later - although we
 
 ### Demonstration 5: Crafting a scholars-robe
 Here is the recipe for the scholars-robe, a robe intended to be worn by more wealthy players:
-- Components: silk-thread * 15, leather * 2, purple-snail-dye
+- Components: silk-thread * 15, leather * 2, purple-snail-dye, golden-dye
 - Tools: None
 - Handheld: None
-- Baseline:
-- Skill(s): weaving
+- Baseline: 0
+- Skill(s): weaving, dyeing
