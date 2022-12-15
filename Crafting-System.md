@@ -74,3 +74,9 @@ Therefore, cooking is probably something we should implement later - although we
 ### Demonstration 4: Crafting an iron-sword
 
 ### Demonstration 5: Crafting a scholars-robe
+Here is the recipe for the scholars-robe, a robe intended to be worn by more wealthy players:
+- Components: silk-thread * 15, leather * 2, purple-snail-dye
+- Tools: None
+- Handheld: None
+- Baseline:
+- Skill(s): weaving
