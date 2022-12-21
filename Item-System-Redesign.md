@@ -42,6 +42,11 @@ These are items that are nearly identical, so we can represent multiple instance
 
 Since each individual item might be very small, we will change the size and weight attributes to be floats rather than ints. This will allow us to use arbitrarily small units for size, especially when do quantities. A ResourceInstance will point to a reusable Resource in the database and contain the quantity (but no quality).
 
+### Consumable Resource Instances
+We want certain items to be both consumable and quantifiable. For example, one might gain a large number of berries in their inventory at a time, which have no variance at all. This is represented a bit differently from a ResourceInstance because we need to attribute a food to it so it can be eaten, but also it is different from a ConsumableInstance because we assign a quantity to it. Therefore, we will have our ResourceInstance class include instances of consumable resources so they can include the quantity attribute. The main difference is that the referenced item will now be of type Consumable. Each Consumable will have a is_unique field that is False if it is a Resource, and this determines if it can be combined with other instances of the Consumable. Since the item_id field on ItemInstance can point to any instance of Item, we should be able to substitute either a Resource or a Consumable here. We would just need to ensure that the following is enforce:
+1. A ResourceInstance will only ever point to a Resource or a Consumable.
+2. A Consumable can only be referenced by a ConsumableInstance and a ResourceInstance.
+
 ### Liquids and Containers
 Liquids are a type of Consumable that must be put in a container - this could be a bowl, a jar, a pot, etc. The most basic liquid type is water, where 1 unit recovers 1 endurance. This can get complex up to stews, which recover much more stats. Liquids could be considered a type of Resource or even ConsumableResource, but it uses units instead of size and weight.
 
