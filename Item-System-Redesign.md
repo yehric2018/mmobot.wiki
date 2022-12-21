@@ -21,8 +21,21 @@ We need to remake our item system in a way such that it will be easy to make cha
 - Add an !eat command that allows you to consume food in your inventory. If used on a container, it will empty the container instead. Eating will provide the specific benefits provided by that food.
   - Increase HP by a certain amount
   - Increase/decrease endurance by a certain amount
-  - Increase/decrease morale based on the quality of the food
   - The food/drink might have an impairing affect (i.e. alcohol)
   - If the food is poisoned, the player will have poison applied
   - Other conditions may be applied to the user, but the above are the main ones
 - Be able to gather food items to eat right away, such as berries
+
+## Technical Design
+
+### Consumable Item Type
+Consumable items are those that can be eaten. These items will extend the existing Item model, but adding on the following attributes:
+- HP: Amount that the HP changes when eating this item
+- Endurance: Amount that the endurance changes when eating this item
+- Impairment: General number that decides how drunk the player will become after eating this item
+- HP Relief: Makes you numb to certain pain. Eating this item will add a buffer to your HP temporarily, which can help you do tasks better such as fighting or mining. However, your actual HP would not be impacted by this value.
+- Endurance Relief: Does this same as HP relief, but for your endurance stat.
+- Relief Duration: Determines how many turns before your relief wears out.
+
+### Quantitative Items
+These are items that are nearly identical, so we can represent multiple instances in one instance. Some examples include coins, ore, wheat, and other resources. We can represent these entities as a separate item called "resources". These resources are simpler items that are specifically used for trading and crafting, and nothing else.
