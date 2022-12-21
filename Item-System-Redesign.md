@@ -42,8 +42,6 @@ These are items that are nearly identical, so we can represent multiple instance
 
 Since each individual item might be very small, we will change the size and weight attributes to be floats rather than ints. This will allow us to use arbitrarily small units for size, especially when do quantities. A ResourceInstance will point to a reusable Resource in the database and contain the quantity (but no quality).
 
-We also might want to be able to eat some of these food items - berries should be immediately edible, for example, and the same goes for meat. One berry would probably only recover 1 HP and MAYBE 1 endurance. So we want this to be both a type of resource and type of food. To add support for this, we will introduce some redundancy by having an ConsumableResource type, which has the same attributes as Consumables but will not be of type Consumable. ConsumableResource will inherit Resource.
-
 ### Liquids and Containers
 Liquids are a type of Consumable that must be put in a container - this could be a bowl, a jar, a pot, etc. The most basic liquid type is water, where 1 unit recovers 1 endurance. This can get complex up to stews, which recover much more stats. Liquids could be considered a type of Resource or even ConsumableResource, but it uses units instead of size and weight.
 
@@ -55,6 +53,5 @@ Still, we will also allow mixing poisons into a container, which will be difficu
 Now that we support Consumables and Liquids, we can add the !eat command. When a player uses this on a ConsumableInstance, ConsumableResourceInstance, or (filled) ContainerInstance, the effects of that container will be added to the player, including negative effects, and the item will disappear.
 1. Check if the player is in a World zone, and that they are non-incapacitated
 2. If the item is a ConsumableInstance, retrieve the HP and endurance stats of the associated Consumable, then delete this instance.
-3. If the item is a ConsumableResourceInstnace, do the same as ConsumableInstance, but instead of deleting the instance, reduce the quantity by 1. If the quantity hits 0, we will delete the instance.
-4. If the item is a ContainerInstance, check if the container has any fluid in it. If it does, apply the fluid's properties and reduce the volume of the container by 1 unit. If the volume hits 0, remove the fluid reference by setting it to null. If the container had no fluid in it, send a message to the channel stating the container was empty.
-5. If the item doesn't match any of these, don't do anything and send a message to the channel.
+3. If the item is a ContainerInstance, check if the container has any fluid in it. If it does, apply the fluid's properties and reduce the volume of the container by 1 unit. If the volume hits 0, remove the fluid reference by setting it to null. If the container had no fluid in it, send a message to the channel stating the container was empty.
+4. If the item doesn't match any of these, don't do anything and send a message to the channel.
