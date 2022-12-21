@@ -60,3 +60,33 @@ Now that we support Consumables and Liquids, we can add the !eat command. When a
 2. If the item is a ConsumableInstance, retrieve the HP and endurance stats of the associated Consumable, then delete this instance.
 3. If the item is a ContainerInstance, check if the container has any fluid in it. If it does, apply the fluid's properties and reduce the volume of the container by 1 unit. If the volume hits 0, remove the fluid reference by setting it to null. If the container had no fluid in it, send a message to the channel stating the container was empty.
 4. If the item doesn't match any of these, don't do anything and send a message to the channel.
+
+## Tasks Breakdown
+1. Resources and ResourceInstances
+  - Change all the current items in items.db to resources (since they are mined)
+  - Introduce the new Resource model that inherits from Item, but shouldn't add any additional fields
+  - Introduce copper-coin, silver-coin, and gold-coin to the resources
+  - Modify the setup_static.py script to properly initialize Resources
+  - Create the new ResourceInstance class, which adds on a quantity attribute
+2. Utilize Resource listing format
+  - Modify !drop, !give, !inventory, and !pickup to utilize the new formatting for Resources
+  - New formatting example: iron-ore (10)
+  - For !drop, allow the player to supply an argument that includes the amount of a resource that should be dropped (if none provided, we only drop one of them in the inventory)
+  - For !give, allow the player to supply a number for the amount of a resource to give (if none provided, we only give one)
+  - For !inventory, list out the quantity for each resource (can also do reference number still)
+  - For !pickup, allow the player to supply a number for how many of a resource to pickup (if none provided, just pickup one)
+3. Consumables
+  - Introduce a new subclass of the Item model, Consumable, with the attributes listed above that determine how much you get back when consumed
+  - Create a new consumables.db that includes some examples of Consumables
+  - In consumables.db, have both a ConsumableResource and a unique Consumable
+  - Initialize the new Consumables in setup_static.py
+4. Add the ConsumableInstance classes
+  - Can just be the same as ItemInstance and WeaponInstance for now - we might add some more fields later so it's good to separate now
+5. Add the Fluid model as a subclass of Consumable, and a ContainerInstance class
+  - Fluid class doesn't have any additional fields, might set the is_fluid field to True. Size and weight are set to 0
+  - Introduce PoisonFluid as a subclass of Fluid
+  - FluidContainer will have a max_volume field which indicates how many units of fluid can be held in it
+  - FluidContainerInstance will have a volume field that cannot surpass the FluidContainer's max_volume field. This field will determine how many units of fluid is held in the container
+  - FluidContainerInstance will have a reference field to a Fluid if the volume > 0, otherwise it will reference null
+  - Have a poison reference field that allows this fluid to be poisoned. If the poison field is null, the container is not poisoned.
+6. !eat command
