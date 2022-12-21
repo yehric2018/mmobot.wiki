@@ -19,3 +19,9 @@ We need to remake our item system in a way such that it will be easy to make cha
   - Container: Has a base size and weight. Putting liquid into a container would not increase the size or weight since it is set (for simplicity's sake).
   - Container Instance: The only thing this has is a reference to a liquid type, and a quantity of the liquid. If the liquid reference is null and the quantity is 0 (both of these are true at the same time), then the container is presumably empty. We also allow for hearty liquids (stews) with increased quality to be put in such containers, as well as poisoned liquids. The quality of the liquid and whether or not it is poisoned can be put in separate fields for the container class.
 - Add an !eat command that allows you to consume food in your inventory. If used on a container, it will empty the container instead. Eating will provide the specific benefits provided by that food.
+  - Increase HP by a certain amount
+  - Increase/decrease endurance by a certain amount
+  - Increase/decrease morale based on the quality of the food
+  - The food/drink might have an impairing affect (i.e. alcohol)
+  - If the food is poisoned, the player will have poison applied
+  - Other conditions may be applied to the user, but the above are the main ones
