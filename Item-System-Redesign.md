@@ -61,6 +61,11 @@ Now that we support Consumables and Liquids, we can add the !eat command. When a
 3. If the item is a ContainerInstance, check if the container has any fluid in it. If it does, apply the fluid's properties and reduce the volume of the container by 1 unit. If the volume hits 0, remove the fluid reference by setting it to null. If the container had no fluid in it, send a message to the channel stating the container was empty.
 4. If the item doesn't match any of these, don't do anything and send a message to the channel.
 
+### Later on: Item Containers
+After a lot of pondering on whether item containers are too complex to include or not, I have decided we are going to include them. However, the only types of item containers will be large containers that are not stored in the inventory. These will differ from accessories like backpacks or sheaths that simply increase your max inventory space.
+
+An example of such a item container would be a barrel or a chest. A barrel would be an Interaction that acts like a massive fluid container, but it can also store items in it. Similarly, a treasure chest stores only items inside of it, but it also can be locked. These containers have a max size that they can include, and they may or may not be portable. A chest would likely not be portable, as would a wardrobe. But a wagon or barrel are both something you might want to move around. So we need a way to move such an object (probably equipping it in the weapon/hand slot) - once this is done, the user will be slowed down by the weight of the item container until it is unequipped/dropped. By slowdown, this means it takes longer to move through zones, and it is harder to dodge attacks. Strength will play the largest factor in how much you are slowed down by carrying these, and how much endurance it drains. However, all of these are things we can deal with later - we will worry about these item containers later.
+
 ## Tasks Breakdown
 1. Resources and ResourceInstances
   - Change all the current items in items.db to resources (since they are mined)
