@@ -18,7 +18,7 @@ We need to remake our item system in a way such that it will be easy to make cha
   - Consumable Instance: Has additional quality, age (determined by item creation time), the type of poison it has (if any), and how well cooked it is. Eating food that is too old or not cooked well enough can lead to sickness, which we will introduce later.
   - Container: Has a base size and weight. Putting liquid into a container would not increase the size or weight since it is set (for simplicity's sake).
   - Container Instance: The only thing this has is a reference to a liquid type, and a quantity of the liquid. If the liquid reference is null and the quantity is 0 (both of these are true at the same time), then the container is presumably empty. We also allow for hearty liquids (stews) with increased quality to be put in such containers, as well as poisoned liquids. The quality of the liquid and whether or not it is poisoned can be put in separate fields for the container class.
-- Add an !eat command that allows you to consume food in your inventory. If used on a container, it will empty the container instead. Eating will provide the specific benefits provided by that food.
+- Support the !eat command that allows you to consume food in your inventory. If used on a container, it will empty the container instead. Eating will provide the specific benefits provided by that food.
   - Increase HP by a certain amount
   - Increase/decrease endurance by a certain amount
   - The food/drink might have an impairing affect (i.e. alcohol)
@@ -37,5 +37,16 @@ Consumable items are those that can be eaten. These items will extend the existi
 - Endurance Relief: Does this same as HP relief, but for your endurance stat.
 - Relief Duration: Determines how many turns before your relief wears out.
 
-### Quantitative Items
+### Quantitative Items: Resources
 These are items that are nearly identical, so we can represent multiple instances in one instance. Some examples include coins, ore, wheat, and other resources. We can represent these entities as a separate item called "resources". These resources are simpler items that are specifically used for trading and crafting, and nothing else.
+
+Since each individual item might be very small, we will change the size and weight attributes to be floats rather than ints. This will allow us to use arbitrarily small units for size, especially when do quantities. A ResourceInstance will point to a reusable Resource in the database and contain the quantity (but no quality).
+
+We also might want to be able to eat some of these food items - berries should be immediately edible, for example, and the same goes for meat. One berry would probably only recover 1 HP and MAYBE 1 endurance. So we want this to be both a type of resource and type of food. To add support for this, we will introduce some redundancy by having an ConsumableResource type, which has the same attributes as Consumables but will not be of type Consumable. ConsumableResource will inherit Resource.
+
+### Liquids and Containers
+Liquids are a type of Consumable that must be put in a container - this could be a bowl, a jar, a pot, etc. The most basic liquid type is water, where 1 unit recovers 1 endurance. This can get complex up to stews, which recover much more stats. Liquids could be considered a type of Resource or even ConsumableResource, but it uses units instead of size and weight.
+
+Liquids will only exist inside a container or inside an Interaction, such as lake or hot spring. Since it will not exist by itself in the world, we will not instantiate instances of Liquids. Instead, we will reference the type of liquid within the Interaction itself or the ContainerInstance, and then attach a quantity to that entity to determine how much of that type of liquid there is. As such, there will be no mixing of liquids allowed. 
+
+Still, we will also allow mixing poisons into a container, which will be difficult to tell. We enable this by adding a separate non-quantified reference to a subclass of Liquid, Poison. Poisons typically have an effect and duration. Typical Poisons will have a potency (how much damage it deals) and how long it will last for. We will probably implement this in conjunction with PlayerConditions, but for now we can assume a Poison will only have damage-per-tick and duration.
