@@ -52,4 +52,9 @@ Liquids will only exist inside a container or inside an Interaction, such as lak
 Still, we will also allow mixing poisons into a container, which will be difficult to tell. We enable this by adding a separate non-quantified reference to a subclass of Liquid, Poison. Poisons typically have an effect and duration. Typical Poisons will have a potency (how much damage it deals) and how long it will last for. We will probably implement this in conjunction with PlayerConditions, but for now we can assume a Poison will only have damage-per-tick and duration.
 
 ### !eat command
-Now that we support Consumables and Liquids, we can add the !eat command. When a player uses this on a ConsumbleInstance, ConsumableResourceInstance, or (filled) ContainerInstance, the effects of that container will be added to the player, including negative effects, and the item will disappear.
+Now that we support Consumables and Liquids, we can add the !eat command. When a player uses this on a ConsumableInstance, ConsumableResourceInstance, or (filled) ContainerInstance, the effects of that container will be added to the player, including negative effects, and the item will disappear.
+1. Check if the player is in a World zone, and that they are non-incapacitated
+2. If the item is a ConsumableInstance, retrieve the HP and endurance stats of the associated Consumable, then delete this instance.
+3. If the item is a ConsumableResourceInstnace, do the same as ConsumableInstance, but instead of deleting the instance, reduce the quantity by 1. If the quantity hits 0, we will delete the instance.
+4. If the item is a ContainerInstance, check if the container has any fluid in it. If it does, apply the fluid's properties and reduce the volume of the container by 1 unit. If the volume hits 0, remove the fluid reference by setting it to null. If the container had no fluid in it, send a message to the channel stating the container was empty.
+5. If the item doesn't match any of these, don't do anything and send a message to the channel.
