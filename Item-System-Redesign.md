@@ -50,3 +50,6 @@ Liquids are a type of Consumable that must be put in a container - this could be
 Liquids will only exist inside a container or inside an Interaction, such as lake or hot spring. Since it will not exist by itself in the world, we will not instantiate instances of Liquids. Instead, we will reference the type of liquid within the Interaction itself or the ContainerInstance, and then attach a quantity to that entity to determine how much of that type of liquid there is. As such, there will be no mixing of liquids allowed. 
 
 Still, we will also allow mixing poisons into a container, which will be difficult to tell. We enable this by adding a separate non-quantified reference to a subclass of Liquid, Poison. Poisons typically have an effect and duration. Typical Poisons will have a potency (how much damage it deals) and how long it will last for. We will probably implement this in conjunction with PlayerConditions, but for now we can assume a Poison will only have damage-per-tick and duration.
+
+### !eat command
+Now that we support Consumables and Liquids, we can add the !eat command. When a player uses this on a ConsumbleInstance, ConsumableResourceInstance, or (filled) ContainerInstance, the effects of that container will be added to the player, including negative effects, and the item will disappear.
