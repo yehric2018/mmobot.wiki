@@ -25,3 +25,4 @@ We need to remake our item system in a way such that it will be easy to make cha
   - The food/drink might have an impairing affect (i.e. alcohol)
   - If the food is poisoned, the player will have poison applied
   - Other conditions may be applied to the user, but the above are the main ones
+- Be able to gather food items to eat right away, such as berries
