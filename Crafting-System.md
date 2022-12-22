@@ -9,16 +9,12 @@ The categories of crafting are:
 
 ## Example: Constructing an iron sword
 1. Need to have the proper ingredients: 1 iron-sword-billet
-2. Run a !craft iron-sword command, listing out all the ingredients you will use
-3. If all the proper ingredients are present, the success rate of crafting will be based on the following factors:
-    - If the iron-sword-billet was heated very recently, the chance of success will increase greatly
-    - If an anvil reference is included in the ingredient list, the chance of success will increase greatly
-    - If a hammer is currently equipped, the chance of success will increase greatly
-    - Smithing skills and other skills to make the weapon
-    - Dexterity will have a big impact on crafting success
-    - Being in good physical condition: high HP and high endurance
-4. If the crafting is successful, you will lose all the items in your inventory related to that, and you will gain an iron-sword!
-5. If the crafting is unsuccessful, you lose approximately 30% of the items you used to craft at random
+2. Run a !craft iron-sword command, listing out all the ingredients you will use, as well as any tools used
+3. A crafting score will be determined, which is how much endurance you will lose from crafting the item. The crafting score is determined by:
+  - Base recipe difficulty
+  - Skill levels demanded by the recipe (having higher skill level will decrease the endurance used)
+  - Tools utilized: In this case, providing an anvil and having a hammer equipped will greatly decrease the amount of endurance lost)
+4. After the crafting is finished, you lose endurance and gain an iron-sword in your inventory. For the iron-sword, this is generally a very arduous task and will use up lots of endurance.
 
 ## Crafting recipes
 The items in a crafting recipe fall under 3 categories:
