@@ -22,6 +22,16 @@ Usage(s):
 
 The drop command removes the designated item from the player's inventory and moves it as part of the outside zone. If the dropped item is currently equipped, the item will become unequipped.
 
+## !eat
+```
+Usage(s):
+    !eat <food>
+    !eat <container>
+    !eat <container> <units>
+```
+
+The eat command will allow you to consume food in your inventory, which will cause you to recover some stats. If eating food from a container, you can indicate how many units to eat at a time - if no units are provided, you will eat a single eat from the container.
+
 ## !equip
 ```
 Usage(s):
