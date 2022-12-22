@@ -1,3 +1,4 @@
+* 12/22/2022: [Crafting System Design](https://github.com/yehric2018/mmobot/wiki/Crafting-System-Design)
 * 12/15/2022: [Item System Redesign](https://github.com/yehric2018/mmobot/wiki/Item-System-Redesign)
 * ~~12/14/2022: [Crafting System Design (Deprecated)](https://github.com/yehric2018/mmobot/wiki/Crafting-System-Design-(Deprecated))~~
 * ~~10/09/2022: [Minizones Design](https://github.com/yehric2018/mmobot/wiki/Minizones-Design)~~
