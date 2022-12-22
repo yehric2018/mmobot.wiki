@@ -1,5 +1,5 @@
 * 12/15/2022: [Item System Redesign](https://github.com/yehric2018/mmobot/wiki/Item-System-Redesign)
-* 12/14/2022: [Crafting System Design (Deprecated)](https://github.com/yehric2018/mmobot/wiki/Crafting-System-Design-(Deprecated))
+* ~~12/14/2022: [Crafting System Design (Deprecated)](https://github.com/yehric2018/mmobot/wiki/Crafting-System-Design-(Deprecated))~~
 * ~~10/09/2022: [Minizones Design](https://github.com/yehric2018/mmobot/wiki/Minizones-Design)~~
 * ~~10/01/2022: [Mocking Discord elements for unit testing](https://github.com/yehric2018/mmobot/wiki/Mocking-Discord-elements-for-unit-testing)~~
 * ~~09/30/2022: [Introducing Testing Environment](https://github.com/yehric2018/mmobot/wiki/Introducing-Testing-Environment)~~
