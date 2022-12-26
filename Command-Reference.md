@@ -12,6 +12,30 @@ The attack command allows for general attacks, usually using a weapon on some ot
 ### Minables
 When attack a minable, this causes the player to mine that entity for resources. You can find more information about this in the [mining guide](https://github.com/yehric2018/mmobot/wiki/Mining-Guide).
 
+## !craft
+
+```
+Usage(s):
+    !craft <item to craft> <ingredient 1> <ingredient 2> ...
+```
+
+The craft command allows you to construct new items out of the ones in your inventory. See the crafting guide for more information.
+
+The first argument provided is the name of the argument you want to craft.
+
+All the arguments after the first are the reference IDs for the items you want to use in the crafting. This includes ingredients for the recipe and tools present in the zone that will be used for the recipe. You should not include weapons that will be used for the construction (i.e. hammers, axes, knives) - instead you should equip the item before crafting.
+
+If you do not have enough endurance to craft the recipe, the craft will fail with an error. If you want to expend some HP to make up for the remaining endurance cost, use !craftx instead.
+
+## !craftx
+```
+Usage(s):
+    !craft <item to craft> <ingredient 1> <ingredient 2> ...
+```
+
+This is the same as the craft command. However, if you are low on endurance, this command will allow you to spend HP in addition to endurance for crafting the item. If you have enough endurance for the recipe and use !craftx, no HP is used up.
+
+
 ## !drop
 ```
 Usage(s):
