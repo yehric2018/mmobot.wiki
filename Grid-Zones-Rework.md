@@ -49,3 +49,9 @@ The current zone model only has two attributes: channel_name and minizone_parent
 (Note: This design means we will have redundant information for two adjacent zones in terms of the wall behavior. This means changes to a wall needs to be updated in two places. One solution is to have a wall_id for the wall metadata instead which is stored in a Walls table, and have the two adjacent zones share the same wall_id. This way, we just update the value once in the Walls table and the change applies to both.)
 
 From here, all database items that originally pointed to our Zones table now need to use the id field as the reference instead. This is mostly just Entities and ZonePaths, but ZonePaths will probably be removed since there's not really any reason to keep it. So we will remove the ZonePaths table and update Entities and we should be good to go.
+
+### !move and !navigation
+These two commands will need to be reworked using the new model since we no longer use ZonePaths. Instead, we query the current Zone and use the north/west/east/south fields to find all the adjacent zones that we can visit. If there is a wall without a door there, we don't allow travel to that zone.
+
+### Populating the Discord IDs of the channels
+We need a way to retrieve the Discord IDs for each channel. Fortunately, we have a create_text_channel method that we can call on the Discord client, which returns the channel created. So on initialization of the server, we create the channel before adding it to the SQL database so we know the channel ID beforehand. As such, we will create an initialization script that takes a guild ID and sets up all the zones using our data structure, then stores them in the database.
