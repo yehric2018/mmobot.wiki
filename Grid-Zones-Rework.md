@@ -83,3 +83,5 @@ Overall, this calls for a Wall entity to be created. Such a wall entity will inc
 - door_id: The door itself will be an entity as well.
 
 As of now, we don't need to add any attributes to the Wall model besides making it an entity that can be referenced by the Zone model. From here we can check if the Zone.north_wall_id for example is null or not, then handle doors in a future iteration. Unless I've miscalculated, adding the Wall should not lead to any circular dependencies.
+
+Later on, once we add doors, we can allow players to guard a zone. If a door/wall exists, they guard the door instead of the wall. So we don't refer to it by the entity ID here.
