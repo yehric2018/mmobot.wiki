@@ -33,3 +33,19 @@ Inclines can make travel difficult, but as a fellow climber myself, this can be 
 
 ### World Map
 If we have like 400 zones in the world (which is likely at this point), it would be good to have a visual representation for that, especially since it's easy to get lost nowadays. I will give that job to someone else when the time comes since I'm not a visual designer. But overall, there's so much that can be done by using a grid based system that wasn't possible before, so it's time to move onto the design for the rework.
+
+## Design
+
+### Changing the Zone model in SQL
+The current zone model only has two attributes: channel_name and minizone_parent. This model is going to change drastically.
+1. An id attribute that uniquely identifies the zone.
+2. A channel_id that is also unique, which allows us to retrieve the channel immediately from the Discord client.
+3. The channel_name can stay, but it is no longer the primary key.
+4. The minizone_parent field can go. Bye bye!
+5. The coordinates of the zone in the grid. This can be split across two columns (row, col).
+6. Metadata on the different directions: north, west, south, and east, and if we can travel from one to the other. This includes walls and inclines, both of which we should detail in fields. We can store foreign keys to adjacent zones here as well. Overall, each direction will need zone ID, nullable wall metadata (wall health, wall type, door presence, lock on door presence), and incline.
+7. We can add a roof field as well if we want, which would be very simple. Not super important right now.
+
+(Note: This design means we will have redundant information for two adjacent zones in terms of the wall behavior. This means changes to a wall needs to be updated in two places. One solution is to have a wall_id for the wall metadata instead which is stored in a Walls table, and have the two adjacent zones share the same wall_id. This way, we just update the value once in the Walls table and the change applies to both.)
+
+From here, all database items that originally pointed to our Zones table now need to use the id field as the reference instead. This is mostly just Entities and ZonePaths, but ZonePaths will probably be removed since there's not really any reason to keep it. So we will remove the ZonePaths table and update Entities and we should be good to go.
