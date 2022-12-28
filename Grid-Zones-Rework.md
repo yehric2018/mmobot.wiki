@@ -47,7 +47,7 @@ The current zone model only has two attributes: channel_name and minizone_parent
 6. Metadata on the different directions: north, west, south, and east, and if we can travel from one to the other. This includes walls and inclines, both of which we should detail in fields. We can store foreign keys to adjacent zones here as well. Overall, each direction will need zone ID, nullable wall metadata (wall health, wall type, door presence, lock on door presence), and incline.
 7. We can add a roof field as well if we want, which would be very simple. Not super important right now.
 
-(Note: This design means we will have redundant information for two adjacent zones in terms of the wall behavior. This means changes to a wall needs to be updated in two places. One solution is to have a wall_id for the wall metadata instead which is stored in a Walls table, and have the two adjacent zones share the same wall_id. This way, we just update the value once in the Walls table and the change applies to both.)
+(Note: This design means we will have redundant information for two adjacent zones in terms of the wall behavior. This means changes to a wall needs to be updated in two places. One solution is to have a wall_id for the wall metadata instead which is stored in a Walls table, and have the two adjacent zones share the same wall_id. This way, we just update the value once in the Walls table and the change applies to both - the issue is that a wall might not be the same from both sides.)
 
 From here, all database items that originally pointed to our Zones table now need to use the id field as the reference instead. This is mostly just Entities and ZonePaths, but ZonePaths will probably be removed since there's not really any reason to keep it. So we will remove the ZonePaths table and update Entities and we should be good to go.
 
@@ -67,3 +67,10 @@ We need a way to retrieve the Discord IDs for each channel. Fortunately, we have
 4. Modify the !move and !navigation commands to no longer use minizones.
 5. Once minizones and channel_names stop being used, delete minizone_parent and ZonePaths from the database. Additionally, delete the foreign key constraint for Entities, move the primary key on Zones from channel_name to id, and create the new foreign key from Entities.zone_id to Zone.id. We can now delete the zone attribute on Entities.
 6. Do any other additional refactoring and simplification.
+
+## Detailed Design
+
+### Walls
+A wall can have many forms. The most simple wall is a fence made of wood - which most people can climb over with ease. Meanwhile, many monsters would not be able to cross over, allowing you to herd cattle within fence bounds. Besides this, you can also have a brick wall, which is pretty sturdy if you have skilled masons constructing it. Walls can be upgraded, which will increase their health and armor in response to attacks. This means if the health hits 0, it will be destroyed. Battering rams can be moved to a zone to deal massive damage to walls. Then there are other walls: natural barriers made of stone like in a cave, or a wall of trees that can be torn down. Either way, since a wall exists inside a zone, we should make it an entity.
+
+Additionally, we want to add doors to these walls so players could pass through. This door can be guarded, this we should make it an entity as well. Additionally, it can be locked from one side, meaning someone coming into the zone that has the locked door what not be able to get into the zone without a key. A player or monster should also be able to guard a door from an opposite zone - for example if a door/wall exists in zone A in between zones A and B, the player could guard the door from zone A or zone B. We wouldn't be able to guard from zone B if there is a wall blocking from that side however, even if the wall has a door on its own, we would guard the door in zone B from zone B rather than guard the door in zone A from zone B.
