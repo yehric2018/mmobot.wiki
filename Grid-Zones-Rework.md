@@ -41,6 +41,7 @@ The current zone model only has two attributes: channel_name and minizone_parent
 1. An id attribute that uniquely identifies the zone.
 2. A channel_id that is also unique, which allows us to retrieve the channel immediately from the Discord client.
 3. The channel_name can stay, but it is no longer the primary key.
+4. A guild_id in case we have several different servers.
 4. The minizone_parent field can go. Bye bye!
 5. The coordinates of the zone in the grid. This can be split across two columns (row, col).
 6. Metadata on the different directions: north, west, south, and east, and if we can travel from one to the other. This includes walls and inclines, both of which we should detail in fields. We can store foreign keys to adjacent zones here as well. Overall, each direction will need zone ID, nullable wall metadata (wall health, wall type, door presence, lock on door presence), and incline.
@@ -50,8 +51,19 @@ The current zone model only has two attributes: channel_name and minizone_parent
 
 From here, all database items that originally pointed to our Zones table now need to use the id field as the reference instead. This is mostly just Entities and ZonePaths, but ZonePaths will probably be removed since there's not really any reason to keep it. So we will remove the ZonePaths table and update Entities and we should be good to go.
 
-### !move and !navigation
+### !move, !navigation, etc.
 These two commands will need to be reworked using the new model since we no longer use ZonePaths. Instead, we query the current Zone and use the north/west/east/south fields to find all the adjacent zones that we can visit. If there is a wall without a door there, we don't allow travel to that zone.
+
+We will likely need to modify several other commands and tests in order to work with the new zone system.
 
 ### Populating the Discord IDs of the channels
 We need a way to retrieve the Discord IDs for each channel. Fortunately, we have a create_text_channel method that we can call on the Discord client, which returns the channel created. So on initialization of the server, we create the channel before adding it to the SQL database so we know the channel ID beforehand. As such, we will create an initialization script that takes a guild ID and sets up all the zones using our data structure, then stores them in the database.
+
+## Timeline
+
+1. Create an id field to Zones of type String (this is actually an int, so we will need to cast it to an int every time before doing a get_channel call). Also, create a zone_id field to Entities, though we won't create a foreign key reference yet. Finally, create a channel_id field which will hold the discord ID for the channel later on.
+2. Find all the places where channel_name is referenced and try to utilize the new id and channel_id fields wherever necessary. Assume that there can now be two channels with the same name.
+3. Create a script that will populate the test Discord server with a simple set of zones and populate the MySQL database with the correct information. Do the same with the dev server.
+4. Modify the !move and !navigation commands to no longer use minizones.
+5. Once minizones and channel_names stop being used, delete minizone_parent and ZonePaths from the database. Additionally, delete the foreign key constraint for Entities, move the primary key on Zones from channel_name to id, and create the new foreign key from Entities.zone_id to Zone.id. We can now delete the zone attribute on Entities.
+6. Do any other additional refactoring and simplification.
