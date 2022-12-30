@@ -1,4 +1,4 @@
-* 12/29/2022: [Combat System Rework]()
+* 12/29/2022: [Combat System Rework](https://github.com/yehric2018/mmobot/wiki/Combat-System-Rework)
 * 12/28/2022: [Grid Zones Rework](https://github.com/yehric2018/mmobot/wiki/Grid-Zones-Rework)
 * ~~12/22/2022: [Crafting System Design](https://github.com/yehric2018/mmobot/wiki/Crafting-System-Design)~~
 * ~~12/15/2022: [Item System Redesign](https://github.com/yehric2018/mmobot/wiki/Item-System-Redesign)~~
