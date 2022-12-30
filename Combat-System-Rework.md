@@ -75,5 +75,5 @@ For the above calculation, there is a lot of skill in hitting people, and not mu
 Here's how the damage will be calculated:
 
 ```
-attack_damage = (bow.lethality + arrow.lethality) * hp_endurance_ratio
+attack_damage = (bow.lethality + arrow.lethality) - defender.armor
 ```
