@@ -36,4 +36,24 @@ So a player with maxed strength and full HP/endurance wielding an iron sword wit
 These are the basic computations we will be performing in the attack command on another Agent. For monsters, they will have their own fighting skill in lieu of fighting + weapon skills that might not a max limit, and their weapon lethality would be a fixed number for the weapon type as well. However, utilizing polymorphism, we should be able to substitute monsters or players into the function, and even support a monster attacking a monster, since our calculations are relatively simple.
 
 ## Guarding
-Guarding is another facet of combat to add some more strategy, and gives a role to tanks. If a player is being guarded, there is a chance that an attack towards that player will be redirected onto their guardian. A player can have multiple guardians to make it harder to get hit, and this gives them an opportunity to recover after being hit, hide and deal damage from the backlines, or watch the battle without being hit. For each 
+Guarding is another facet of combat to add some more strategy, and gives a role to tanks. If a player is being guarded, there is a chance that an attack towards that player will be redirected onto their guardian. A player can have multiple guardians to make it harder to get hit, and this gives them an opportunity to recover after being hit, hide and deal damage from the backlines, or watch the battle without being hit. Guardians can level up their guarding skill to decrease the chance of the player they are protecting from getting hit. Guarding also works on entities. Note that if you are really weak, it's probably not a good idea to guard, since you would take damage in lieu of the other person, which could be pretty dangerous.
+
+Here is the calculation to determine the guarding:
+```
+guarding_base = 0
+guardian_scores = [0 for each guardian]
+for each guardian:
+  ratio = guardian.hp_endurance_ratio
+  guardian_scores[guardian] = 20 * ratio + guarding_skill * ratio
+  if guarding_base < ratio * 30:
+    guarding_base = ratio * 30
+add (guarding_base / 4) to each guarding_score
+distribution = running_sum(guardian_scores)
+r = generate_random_number(1, 100)
+if r > all(distribution):
+  guarding fails, sorry :(
+else:
+  take the latest number <= r, select them as the guardian
+```
+
+From the above example, there's also the case where the sum of guarding_scores exceeds 100. In this case, we will choose a random number from 1 to the max running_sum and there will be a 0% chance of the player being guarded getting hit.
