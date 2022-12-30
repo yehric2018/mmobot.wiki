@@ -1,7 +1,7 @@
 ## Overview
 It is time to rework the combat system for hopefully the final time. This new combat system will be built to be compatible for both Players and Monsters. Once this is finished, we can start working out the more complex enemy AIs that work with the !attack command logic. For now, we focus on melee attacks, but we will begin the discussion of ranged attack here.
 
-## The Four Stats
+### The Four Stats
 
 I've already changed the stats system so there are only four stats that can be leveled up. I'll restate them here since I'm pretty proud of it, but we'll need to wait and see how balanced they turn out.
 - HP: How much health you have. The amount of HP you have missing in relation to your maximum HP will have an impact on several actions since it represents how much pain your are experiencing. This makes it strategic to land blows early on an enemy to weaken them for the rest of combat. In general, taking damage usually decreases HP by a fixed number, while healing and boosts increase HP by a percentage. HP also represents hunger, as it will decrease over time, causing you to starve to death if you don't eat for a long time.
@@ -16,8 +16,8 @@ As we did before, we will begin by computing the attack and defense scores befor
 The attack and defense score are now solely based on the player's skills rather than using the dexterity and mobility stats, which we have since removed from the game. Pain and exhaustion will also impact these scores. The following is the most basic formula for hit chance:
 
 ```
-attack_score = (fighting_skill + weapon_skill) * hp_endurance_ratio + weapon.range
-defense_score = (fighting_skill + weapon_skill + evasion_skill) * hp_endurance_ratio + weapon.range
+attack_score = (fighting_skill + weapon_skill + weapon.range) * hp_endurance_ratio
+defense_score = (fighting_skill + weapon_skill + evasion_skill + weapon.range) * hp_endurance_ratio
 hit_chance = 30 + (attack_score - defense_score)
 ```
 
@@ -35,7 +35,7 @@ So a player with maxed strength and full HP/endurance wielding an iron sword wit
 
 These are the basic computations we will be performing in the attack command on another Agent. For monsters, they will have their own fighting skill in lieu of fighting + weapon skills that might not a max limit, and their weapon lethality would be a fixed number for the weapon type as well. However, utilizing polymorphism, we should be able to substitute monsters or players into the function, and even support a monster attacking a monster, since our calculations are relatively simple.
 
-## Guarding
+### Guarding
 Guarding is another facet of combat to add some more strategy, and gives a role to tanks. If a player is being guarded, there is a chance that an attack towards that player will be redirected onto their guardian. A player can have multiple guardians to make it harder to get hit, and this gives them an opportunity to recover after being hit, hide and deal damage from the backlines, or watch the battle without being hit. Guardians can level up their guarding skill to decrease the chance of the player they are protecting from getting hit. Guarding also works on entities. Note that if you are really weak, it's probably not a good idea to guard, since you would take damage in lieu of the other person, which could be pretty dangerous.
 
 Here is the calculation to determine the guarding:
@@ -57,3 +57,23 @@ else:
 ```
 
 From the above example, there's also the case where the sum of guarding_scores exceeds 100. In this case, we will choose a random number from 1 to the max running_sum and there will be a 0% chance of the player being guarded getting hit.
+
+### Using a Bow
+
+Bows for ranged attacks use an entirely different interface from melee combat. This is because melee and ranged combat are pretty much completely different from each other - if you gave an archer an axe they would have no clue what to do with it unless they leveled up some skill somewhere. We might add more ranged weaponry later, but for now we will just think about bows.
+
+When someone with a bow attacks, they do a ranged attack. This means the lethality will not be like the sharpness of the blade, rather it will determine the speed of the arrow and how much damage it would do when it penetrates an enemy's skin. As for accuracy, this will mostly be up to the archer's individual skill. Starting with the accuracy computation where an archer is attacking, we have:
+
+```
+attack_score = (marksmanship_skill + bow_skill) * hp_endurance_ratio
+defense_score = (evasion_score + [20 if not 1 zone away]) * hp_endurance_ratio
+hit_chance = attack_score - defense_score
+```
+
+For the above calculation, there is a lot of skill in hitting people, and not much skill can do for avoiding. My rationale is that arrows are fast, flying by much faster than a sword blade coming at you in your face. Still, there's only a 100% of getting hit if you have no evasion, have full HP/endurance, and are exactly 1 zone away. That's not much to worry a skilled archer, though - they'll likely be attacking from afar and hiding behind people for safety, so they can afford to take several shots at you until they finally land the hit. You can see that a bow takes a lot more skill than a sword though, as you don't get the 30% hit chance buffer as you did before, so if you're completely unskilled at using a bow, good luck surpassing 0%, because it won't happen ever.
+
+Here's how the damage will be calculated:
+
+```
+attack_damage = (bow.lethality + arrow.lethality) * hp_endurance_ratio
+```
