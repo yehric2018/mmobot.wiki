@@ -65,15 +65,21 @@ Bows for ranged attacks use an entirely different interface from melee combat. T
 When someone with a bow attacks, they do a ranged attack. This means the lethality will not be like the sharpness of the blade, rather it will determine the speed of the arrow and how much damage it would do when it penetrates an enemy's skin. As for accuracy, this will mostly be up to the archer's individual skill. Starting with the accuracy computation where an archer is attacking, we have:
 
 ```
-attack_score = (marksmanship_skill + bow_skill) * hp_endurance_ratio
+attack_score = (marksmanship_skill + bow_skill) * ((strength - 100) / 4 + 1) * hp_endurance_ratio
 defense_score = (evasion_score + [20 if not 1 zone away]) * hp_endurance_ratio
 hit_chance = attack_score - defense_score
 ```
 
 For the above calculation, there is a lot of skill in hitting people, and not much skill can do for avoiding. My rationale is that arrows are fast, flying by much faster than a sword blade coming at you in your face. Still, there's only a 100% of getting hit if you have no evasion, have full HP/endurance, and are exactly 1 zone away. That's not much to worry a skilled archer, though - they'll likely be attacking from afar and hiding behind people for safety, so they can afford to take several shots at you until they finally land the hit. You can see that a bow takes a lot more skill than a sword though, as you don't get the 30% hit chance buffer as you did before, so if you're completely unskilled at using a bow, good luck surpassing 0%, because it won't happen ever.
 
+I also added in a strength bonus, since wielding a bow probably takes some strength to pull the string while aiming. This acts as a multiplier for your attack_score, so having no bow/marksmanship skill will still result in a 0% hit chance. Still, it might be worth it to invest in strength if you already maxed mobility/whatever you decide to max. With maxed strength and bow/marksmanship skill, you are sitting at a 125% base hit chance, which would have a 95% chance of hitting a player with max evasion.
+
 Here's how the damage will be calculated:
 
 ```
-attack_damage = (bow.lethality + arrow.lethality) - defender.armor
+attack_damage = (bow.lethality + arrow.lethality) * ((strength - 100) / 4 + 1) - defender.armor
 ```
+
+This is entirely based on the bow and arrow's lethality stats, and it includes the same strength ratio as in the hit chance. So the damage is definitely not as strength based as in melee combat, and you will want to focus on choosing bows and arrows that have high lethality. A plan I have for the future is for arrows to be reusable, dropping into the zone if they miss an enemy, and forcing the enemy to equip it on hit (cause damage if dropped). But the arrow quality and lethality would drop between uses until it eventually breaks.
+
+Bows are good for general hunting on passive enemies such as rabbits, since you can attack them from another zone before they notice, and you can chase them down if you have high mobility. You are still very useful in combat against more aggressive enemies, but you are by no means a fighter, and if a skilled melee enemy gets on you, things will likely not turn out so nice.
