@@ -101,3 +101,16 @@ Aggro: When a player attacks an enemy, or when an enemy attacks an enemy, this i
 Attack cooldown: We run the loop every two seconds, but for each aggro'd monster, we will check if the event loop number matches the cooldown using mod. If it's off cooldown, the monster will wait more loops before running, but otherwise we will run a !attack command using some of the battle utils. We will just support melee combat for monsters for now, but might add ranged later (goblin archers, for example).
 
 Moving zones: A monster AI may also choose to move zones, either to flee from a player or to chase a player. We will need some logic to help a monster determine if will give up on pursuing a target, or keep on the chase. Monsters also have a mobility stat that will determine how long before they can switch zones. If they want to run away from an enemy, they need to choose a zone to escape to that's the most reasonable. Although the moving zones logic isn't really part of the combat system, it's still good to start thinking of regardless.
+
+## Timeline
+
+1. Introduce a guardians relationship attribute to the Entities model.
+2. Create a !guard command that will set a player's guarding_entity_id field to whatever they choose to guard.
+3. Create a !unguard command that will set a player's guarding_entity_id field to None.
+4. Create the Bow and Arrow classes. Bow should be a subclass of Weapon, and Arrow should be a subclass of Item. The Bow should have an arrow_id field and arrow relationship that resembles the bow that is equipped.
+5. Have the !equip command work with arrows: If a bow is equipped, then the arrow will be set to the bow's arrow field.
+6. Modify the !unequip command to take off the arrow, or take off both the bow and arrow if you are unequipping a bow with an arrow attached.
+6a. Begin introducing the Monster entities once we finalize how the AIs are going to behave. Also start setting up the monster bot.
+7. Start on the new combat functions. Create test cases for the attack_scores, defense_scores, attack_damage, and other util functions that won't rely on random chance.
+8. Put it all together into the melee attack and ranged attack util functions, which will be called by the attack_logic function.
+9. Start adding monsters to things.
