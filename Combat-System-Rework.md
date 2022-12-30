@@ -1,6 +1,14 @@
 ## Overview
 It is time to rework the combat system for hopefully the final time. This new combat system will be built to be compatible for both Players and Monsters. Once this is finished, we can start working out the more complex enemy AIs that work with the !attack command logic. For now, we focus on melee attacks, but we will begin the discussion of ranged attack here.
 
+## The Four Stats
+
+I've already changed the stats system so there are only four stats that can be leveled up. I'll restate them here since I'm pretty proud of it, but we'll need to wait and see how balanced they turn out.
+- HP: How much health you have. The amount of HP you have missing in relation to your maximum HP will have an impact on several actions since it represents how much pain your are experiencing. This makes it strategic to land blows early on an enemy to weaken them for the rest of combat. In general, taking damage usually decreases HP by a fixed number, while healing and boosts increase HP by a percentage. HP also represents hunger, as it will decrease over time, causing you to starve to death if you don't eat for a long time.
+- Endurance: How much endurance you have. Endurance is expended for several actions, including crafting and fighting. Unlike HP, endurance recovers over time, although it will recover much faster if you consume food or drink. The proportion between your endurance and max endurance represents exhaustion in a similar way pain is represented with HP.
+- Strength: How strong you are. As of now, this influences how much you can carry and how much damage your attacks deal. For example, a player with high strength will consume less endurance during actions than a player with low strength when performing actions with a heavy inventory. We might incorporate this stat in other ways such as crafting and construction later on.
+- Mobility: How long you need to spend in a zone before you can move to another one. I removed this stat from the combat calculations from above in favor of evasion skill, but I might add it back in if mobility proves too underpowered. However, it seems it has a wide range of applications, primarily sneaking through zones, speedy travel for long-distance trade, and escaping/pursuing enemies.
+
 ### Calculations
 
 As we did before, we will begin by computing the attack and defense scores before computing the damage of the attack.
@@ -28,4 +36,4 @@ So a player with maxed strength and full HP/endurance wielding an iron sword wit
 These are the basic computations we will be performing in the attack command on another Agent. For monsters, they will have their own fighting skill in lieu of fighting + weapon skills that might not a max limit, and their weapon lethality would be a fixed number for the weapon type as well. However, utilizing polymorphism, we should be able to substitute monsters or players into the function, and even support a monster attacking a monster, since our calculations are relatively simple.
 
 ## Guarding
-Guarding is another facet of the game.
+Guarding is another facet of combat to add some more strategy, and gives a role to tanks. If a player is being guarded, there is a chance that an attack towards that player will be redirected onto their guardian. A player can have multiple guardians to make it harder to get hit, and this gives them an opportunity to recover after being hit, hide and deal damage from the backlines, or watch the battle without being hit. For each 
