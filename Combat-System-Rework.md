@@ -114,3 +114,13 @@ Moving zones: A monster AI may also choose to move zones, either to flee from a 
 7. Start on the new combat functions. Create test cases for the attack_scores, defense_scores, attack_damage, and other util functions that won't rely on random chance.
 8. Put it all together into the melee attack and ranged attack util functions, which will be called by the attack_logic function.
 9. Start adding monsters to things.
+
+## Updates
+
+### Evasion Skill
+
+Evasion is pretty useless right now. Since it has the same scale as both fighting skill and weapon skill when determining the defense score, there's not really any reason to level it up over the other skills. Therefore, we should weigh evasion a bit more heavily when computing defense score to incentivize leveling it up. This should be the go-to stat for people who don't want to learn how to fight, but need way to stay out of danger.
+
+### Weaponless Combat
+
+I added a base of 5 lethality for people who have no weapon equipped. This means it would deal more damage than some weak weapons, such as wooden weapons. I think we should still support weaponless combat in the game, it's just a matter of how to support it. From this, we could devise a monk class that does very little damage, but is good for mediating conflict between parties. The goal of a monk class would be to drain the enemy's endurance from battle without taking too much damage, either through avoiding attacks or tanking them. You could either use your fists or a wooden rod that deals very little damage to tire your enemy out.
