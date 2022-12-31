@@ -1,0 +1,3 @@
+## Overview
+
+The main point of the MMORPG is to have players venture into dangerous territory across the world and fight powerful monsters for promising rewards. Some of these rewards might include a magical sword or artifact, entry to a temple with a healing fountain, or even freedom from a threat that seems to be ever growing across the world. Whatever the reason is, we need to have monsters to fight to add the challenge and fear of death. This document will iterate through several ideas for the architecture of creating hostile or non-hostile monsters.
