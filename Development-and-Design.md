@@ -1,4 +1,5 @@
-* 12/30/200: [Enemy AI Setup](https://github.com/yehric2018/mmobot/wiki/Enemy-AI-Setup)
+* 1/1/2023: [Resource Pools Design]()
+* 12/30/2022: [Enemy AI Setup](https://github.com/yehric2018/mmobot/wiki/Enemy-AI-Setup)
 * 12/29/2022: [Combat System Rework](https://github.com/yehric2018/mmobot/wiki/Combat-System-Rework)
 * 12/28/2022: [Grid Zones Rework](https://github.com/yehric2018/mmobot/wiki/Grid-Zones-Rework)
 * ~~12/22/2022: [Crafting System Design](https://github.com/yehric2018/mmobot/wiki/Crafting-System-Design)~~
