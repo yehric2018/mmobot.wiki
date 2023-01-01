@@ -1,3 +1,5 @@
+## THIS HAS BEEN DEPRECATED. PLEASE VIEW THE GRID ZONES DESIGN FOR THE MOST UP-TO-DATE DESIGN FOR ZONES/CHANNELS.
+
 ## Background
 
 A 'Minizone' is essentially a zone within another zone. We can implement such a feature using Discord threads, which allows you to have smaller channels within a main Discord text channel.
