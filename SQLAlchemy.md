@@ -1,0 +1,1 @@
+This page will detail some nuances with SQLAlchemy as it is used throughout the project.
