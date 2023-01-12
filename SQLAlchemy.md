@@ -33,3 +33,13 @@ This page will detail some nuances with SQLAlchemy as it is used throughout the 
   - Delete ORM Objects
     - Cascades SQL statements might occur implicitly before issuing the actual delete
     - Once we call delete, the object instance is no longer persistent in the Session, but it's not permanent until we commit it
+  - Rollback: Rolls back the transaction and expires all objects currently associated with the Session
+    - Lazy loading: Attribute does not contain DB-side value when object is first loaded
+      - Instead has memoization that causes it to go to the DB and load the data when first used
+      - Can reduce time and complexity within object fetches since the attributes don't need to be addressed immediately
+    - If we try accessing the attribute again in the expired state, autobegins a new transaction and refresh the attribute with the current database row
+    - Rollbacks will also restore deleted objects that were not committed
+  - Closing a Session: Do this if we don't use context manager (with)
+    - Releases all connection resources to connection pool
+    - Cancels transactions in progress
+    - Expunge all objects from the session - these objects become detached (accessing them causes DetachedInstanceError), try to avoid using objects in detached states
