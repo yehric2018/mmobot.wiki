@@ -10,3 +10,26 @@ This page will detail some nuances with SQLAlchemy as it is used throughout the 
 - ORM Session: fundamental transactional/database interactive object with ORM
   - Utilizes a Connection internally to emit SQL
   - You can execute SQL statements using the session with session.execute
+  - Unit of work pattern: Overall process used by the Session to persist objects
+    - Persistence system (i.e. ORM) maintains list of changes made to a series of objects and periodically flushes the pending changes to the database
+  - Flush: Making sure new entries are emitted to the database when they are needed
+- Data Manipulation with ORM
+  - Adding Objects to the Session
+    - First, create the session and add the ORM objects
+      - When added, these objects are now "pending" since they have not been inserted to the database yet, and we can view all the pending objects using Session.new
+    - Unit of work: Session accumulates changes one at a time, but does not communicate changes to the DB until needed
+      - Allows for better decision making about how SQL DML should be emitted in transaction
+    - Flush: When Session emits SQL to the DB to push out current set of changes
+      - Run Session.flush(): create a new transaction and emit the appropriate INSERT statements or other statements
+      - Transaction remains open until commit, rollback, or close of Session
+      - Usually unnecessary: Session does autoflush often, also flushes whenever we do Session.commit()
+  - Retrieve objects from the Session
+    - session.get(Model, pkey) will return an entry from the identity map if present, otherwise emits a SELECT
+  - Commit: Objects attached to the session stay attached until the session is closed, but changes are sent to the DB
+  - Update ORM Objects with Unit of Work pattern
+    - Autoflush automatically happens before emitting any SELECT
+      - If we did an update before doing a select, the update will be flushed to the DB, and the updated object in the session is no longer dirty
+    - Despite flushing, we are still in a transaction, so the changes aren't pushed to the DB's permanent storage
+  - Delete ORM Objects
+    - Cascades SQL statements might occur implicitly before issuing the actual delete
+    - Once we call delete, the object instance is no longer persistent in the Session, but it's not permanent until we commit it
