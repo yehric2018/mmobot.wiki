@@ -16,4 +16,4 @@
 * [MySQL Database Administration](https://github.com/yehric2018/mmobot/wiki/MySQL-Database-Administration)
 
 ## Notes on Development Tools
-* [SQLAlchemy](https://github.com/yehric2018/mmobot/wiki/SQLAlchemy)
+* [SQLAlchemy Notes](https://github.com/yehric2018/mmobot/wiki/SQLAlchemy-Notes)
