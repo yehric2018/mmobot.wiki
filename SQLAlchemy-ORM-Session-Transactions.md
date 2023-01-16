@@ -23,7 +23,20 @@ The result will be a `sqlalchemy.exc.IntegrityError` that crashes the program, s
 
 This error occurs because terminal 1 is trying to create a BankAccount with a unique primary key of 123. Typically to prevent an identical primary key from being created, we do a SELECT statement right before to make sure such an entry does not exists - the banking app actually does this as well, and correctly finds that the row with 123 does not exist. However, row 123 is created by terminal 2 before terminal 1 could create it, and this is where the issue comes in. We will call this the **primary key violation** issue, which we will resolve in the next section.
 
-**Issue 2:** There is another more subtle concurrency issue when updating the balance.
+**Issue 2:** There is another more subtle concurrency issue when updating the balance. You may have noticed it when you ran this sequence of inputs:
+- Terminal 1: Enter in 123 and press ENTER to create a bank account
+- Terminal 2: Enter 123, bank account should already be created
+- Terminal 1: Enter 11, but do NOT press ENTER for verifying the current balance
+- Terminal 2: Enter 16, and note that the current balance is still 0
+- Terminal 2: Press ENTER to verify the current balance and add the amount
+- Terminal 1: Press ENTER to verify the current balance and add the amount
+- Terminal 1: If we press ENTER one more time, we will see the current balance is $11
+- Terminal 2: If we press ENTER one more time, we will see the current balance is $11
+This is off. If we have two transactions both adding money, and we have indicated they were successful, then we should expect the final balance to be the sum of what we added, $11 + $16 = $27. However, this does not occur, and it is because we had a "lost write".
+
+In this scenario, terminal 2 actually added $16 to the account, and it did get entered into the database. What we would expect to happen after this is that terminal 1 sees that the account has $16 already, and then updates the balance to 16 + 11 rather than 0 + 11. However, terminal 1 already read the old balance, and it believes that the current balance is 1. As a result, it will update the balance to 11, ignoring what terminal 2 already wrote. Therefore, we say that terminal 2's write was "lost". So this error didn't crash our application, but in a sense it is even worse than our first error: Customers of the bank app would freak if their $10000 deposit got erased by a $1 deposit.
+
+Because both read statements utilize the same code, and we have refactored that into a separate method, we can actually fix both of these issues - killing two birds with one stone. But we will focus on the "primary key violation" issue and how to fix that, then explain why that fixes the "lost write" issue in part 3 of this guide.
 
 ## Part 2: Resolving the primary key violation (bankapp_v2.py)
 Our issue is that once we run the select statement in transaction 1 to verify the BankAccount with the account ID we want does NOT exist, we want to add the row before any other transaction can run it. However, we have no control over how transaction 2 runs, so we cannot simply tell transaction 2 to interleave differently!
