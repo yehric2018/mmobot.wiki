@@ -24,3 +24,10 @@ The result will be a `sqlalchemy.exc.IntegrityError` that crashes the program, s
 This error occurs because terminal 1 is trying to create a BankAccount with a unique primary key of 123. Typically to prevent an identical primary key from being created, we do a SELECT statement right before to make sure such an entry does not exists - the banking app actually does this as well, and correctly finds that the row with 123 does not exist. However, row 123 is created by terminal 2 before terminal 1 could create it, and this is where the issue comes in.
 
 We will call this the "primary key violation" issue, which we will resolve in the next section. Note there is also the other concurrency issue that I have not defined yet, but will explain in part 3!
+
+## Part 2: Resolving the primary key violation (bankapp_v2.py)
+Our issue is that once we run the select statement in transaction 1 to verify the BankAccount with the account ID we want does NOT exist, we want to add the row before any other transaction can run it. However, we have no control over how transaction 2 runs, so we cannot simply tell transaction 2 to interleave differently!
+
+Instead, we are going to attempt to resolve our issue using a lock. Since we cannot prevent the second transaction from trying to read/write in between transaction 2's read and write, we can prevent the second transaction from reading/writing successfully by putting a lock on the row. The idea is that when transaction 1 reads the row, it will put a lock on it, which denies any other transactions from reading/writing to it until transaction 1 is done. Once transaction 1 is done doing the write and commits, the lock will be released, allowing transaction 2 to proceed with its read/write, which will not add any new rows because it finds the row from transaction 1 already exists.
+
+So to add this lock, I have made an improvement - bankapp_v2.py. The only change is on **line 71** of the script, which adds a `with_for_update()` clause to the select statement. This indicates that an update will follow this read, causing the database to put a lock on the resource until the transaction ends (commit or rollback).
