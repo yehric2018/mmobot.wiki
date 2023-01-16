@@ -31,3 +31,20 @@ Our issue is that once we run the select statement in transaction 1 to verify th
 Instead, we are going to attempt to resolve our issue using a lock. Since we cannot prevent the second transaction from trying to read/write in between transaction 2's read and write, we can prevent the second transaction from reading/writing successfully by putting a lock on the row. The idea is that when transaction 1 reads the row, it will put a lock on it, which denies any other transactions from reading/writing to it until transaction 1 is done. Once transaction 1 is done doing the write and commits, the lock will be released, allowing transaction 2 to proceed with its read/write, which will not add any new rows because it finds the row from transaction 1 already exists.
 
 So to add this lock, I have made an improvement - bankapp_v2.py. The only change is on **line 71** of the script, which adds a `with_for_update()` clause to the select statement. This indicates that an update will follow this read, causing the database to put a lock on the resource until the transaction ends (commit or rollback).
+
+**Challenge 2:** Try rerunning the two terminals at the same time and see if you get the same error (or a different error?).
+
+Upon running the terminals in the same way, now terminal 2 should get blocked when attempting to add the new row. This is what we want, because we want transaction 1 to be the one that adds the row. A question here becomes: If transaction 1 and 2 both do the SELECT statement before writing anything, doesn't that mean they both see the row as not existing, causing them both to add a new row still? This leads us to our next issue.
+
+**Issue 2:** If you ran challenge 2 on bankapp_v2, you should notice there is a new `sqlalchemy.exc.OperationalError` regarding a deadlock being found when trying to get a lock. A deadlock is when 2 transactions lock each other's resource, which puts them both in a lingering state and prevents either of them from moving forward.
+
+Why does this happen? When we added `with_for_update`, this actually adds a "shared lock" to the table before we add it. A shared lock is one that permits other transactions from reading. A shared lock can be upgraded to an "exclusive lock" if a transaction needs to perform a write on the resource, but this upgrade can only occur if that transaction is the only one holding that shared lock.
+
+So in our current scenario, both terminal sessions get ahold of the shared lock on the BankAccounts table. Then, transaction 2 is waiting for transaction 1 to release the shared lock before it can get an exclusive lock on the table add the new row. However, transaction 1 then tries to write to finish the transaction, which means it is waiting on transaction 2 to release its shared lock on the table so it can get the exclusive lock. Both transactions are waiting on each other, so the first transaction breaks with a deadlock. You may notice that after terminal 1's app crashed, terminal 2 was able to proceed, since the lock by transaction 1 was freed.
+
+Obviously, something like might happen in our actual application, and we would want to prevent something like this from crashing our program. There are 2 ways to fix this. The first way is to set a new isolation level for our table - isolation levels describe the kinds of locking schemes that occur on a table. The default isolation level for MySQL is REPEATABLE READ, but moving it up a level would change the shared locks on reads to exclusive locks. The main disadvantage to this is that it prevents concurrent reads, which is something we very much would like to keep. Additionally, this might not entirely solve our deadlock problem - we might have transactions with multiple resources that can still result in a deadlock.
+
+So we will take a more "braindead"-ish approach: If we get a deadlock, we are just going to retry the transaction.
+
+## Part 3: Retry the transaction when deadlocks occur (bankapp_v3.py)
+It's time for our next attempt.
