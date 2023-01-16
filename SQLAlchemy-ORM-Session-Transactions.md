@@ -60,4 +60,8 @@ Obviously, something like might happen in our actual application, and we would w
 So we will take a more "braindead"-ish approach: If we get a deadlock, we are just going to retry the transaction.
 
 ## Part 3: Retry the transaction when deadlocks occur (bankapp_v3.py)
-It's time for our next attempt. This time in bankapp_v3.py, we will move the create account transaction into a separate method. This is so we can do a recursive call on the transaction method if a deadlock occurs.
+It's time for our next attempt. This time in bankapp_v3.py, we will move the create account transaction into a separate method. This is so we can do a recursive call on the transaction method if a deadlock occurs. You can find this new method on line 77.
+
+If we try the original sequence of inputs that led to the deadlock, things should be resolved with the error messages. You may notice the "whoops" statement that got printed out - in a real system, such a cringe statement would never actually be printed out since we wouldn't be so foolish to intentionally pause mid-transaction. One thing to note is that we are checking the error code 1213, which should indicate if a deadlock has occurred or not. If another error shows up in a production system, we would still want to rollback and log what error happened.
+
+You might notice that our "lost read" issue from earlier went away as well. This is because the problem is inherently from a resource reading an old value, which is prohibited in this instance.
