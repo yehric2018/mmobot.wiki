@@ -60,4 +60,4 @@ Obviously, something like might happen in our actual application, and we would w
 So we will take a more "braindead"-ish approach: If we get a deadlock, we are just going to retry the transaction.
 
 ## Part 3: Retry the transaction when deadlocks occur (bankapp_v3.py)
-It's time for our next attempt.
+It's time for our next attempt. This time in bankapp_v3.py, we will move the create account transaction into a separate method. This is so we can do a recursive call on the transaction method if a deadlock occurs.
