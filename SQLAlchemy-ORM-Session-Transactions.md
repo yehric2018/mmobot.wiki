@@ -21,9 +21,9 @@ Now that you have had the chance to play around with a single session of bankapp
 - Terminal 1: Now press ENTER to create a bank account
 The result will be a `sqlalchemy.exc.IntegrityError` that crashes the program, stating there is a duplicate entry for 123 in the BankAccounts table.
 
-This error occurs because terminal 1 is trying to create a BankAccount with a unique primary key of 123. Typically to prevent an identical primary key from being created, we do a SELECT statement right before to make sure such an entry does not exists - the banking app actually does this as well, and correctly finds that the row with 123 does not exist. However, row 123 is created by terminal 2 before terminal 1 could create it, and this is where the issue comes in.
+This error occurs because terminal 1 is trying to create a BankAccount with a unique primary key of 123. Typically to prevent an identical primary key from being created, we do a SELECT statement right before to make sure such an entry does not exists - the banking app actually does this as well, and correctly finds that the row with 123 does not exist. However, row 123 is created by terminal 2 before terminal 1 could create it, and this is where the issue comes in. We will call this the **primary key violation** issue, which we will resolve in the next section.
 
-We will call this the "primary key violation" issue, which we will resolve in the next section. Note there is also the other concurrency issue that I have not defined yet, but will explain in part 3!
+**Issue 2:** There is another more subtle concurrency issue when updating the balance.
 
 ## Part 2: Resolving the primary key violation (bankapp_v2.py)
 Our issue is that once we run the select statement in transaction 1 to verify the BankAccount with the account ID we want does NOT exist, we want to add the row before any other transaction can run it. However, we have no control over how transaction 2 runs, so we cannot simply tell transaction 2 to interleave differently!
@@ -36,7 +36,7 @@ So to add this lock, I have made an improvement - bankapp_v2.py. The only change
 
 Upon running the terminals in the same way, now terminal 2 should get blocked when attempting to add the new row. This is what we want, because we want transaction 1 to be the one that adds the row. A question here becomes: If transaction 1 and 2 both do the SELECT statement before writing anything, doesn't that mean they both see the row as not existing, causing them both to add a new row still? This leads us to our next issue.
 
-**Issue 2:** If you ran challenge 2 on bankapp_v2, you should notice there is a new `sqlalchemy.exc.OperationalError` regarding a deadlock being found when trying to get a lock. A deadlock is when 2 transactions lock each other's resource, which puts them both in a lingering state and prevents either of them from moving forward.
+**Issue 3:** If you ran challenge 2 on bankapp_v2, you should notice there is a new `sqlalchemy.exc.OperationalError` regarding a deadlock being found when trying to get a lock. A deadlock is when 2 transactions lock each other's resource, which puts them both in a lingering state and prevents either of them from moving forward.
 
 Why does this happen? When we added `with_for_update`, this actually adds a "shared lock" to the table before we add it. A shared lock is one that permits other transactions from reading. A shared lock can be upgraded to an "exclusive lock" if a transaction needs to perform a write on the resource, but this upgrade can only occur if that transaction is the only one holding that shared lock.
 
