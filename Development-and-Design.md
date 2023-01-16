@@ -12,5 +12,8 @@
 * ~~09/29/2022: [Entity System Design](https://github.com/yehric2018/mmobot/wiki/Entity-System-Design)~~
 * ~~09/28/2022: [Item System Design](https://github.com/yehric2018/mmobot/wiki/Item-System-Design)~~
 
+## Reference Guides
+* [MySQL Database Administration](https://github.com/yehric2018/mmobot/wiki/MySQL-Database-Administration)
+
 ## Notes on Development Tools
 * [SQLAlchemy](https://github.com/yehric2018/mmobot/wiki/SQLAlchemy)
