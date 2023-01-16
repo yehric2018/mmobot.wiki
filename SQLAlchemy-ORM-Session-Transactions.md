@@ -1,0 +1,3 @@
+The purpose of this page is to walk readers through an interactive tutorial to better understand how the SQLAlchemy Session works in handling transactions. This is important because the MMO bot will be dealing with several different threads that may be running database operations concurrently. We need to design the game so these threads can interact without introducing issues with our database consistency, which will be important to keep the game in a playable and fair state.
+
+For this guide, we will utilize a pseudo-banking application. The first versions of the banking application has a few race conditions that will impact the performance of the system, so we will go through a few iterations of the application to eliminate these consistency issues.
